@@ -80,3 +80,12 @@ Gradle自动缓存位于 C:\Users\29639\.gradle\caches；pip也可能产生C盘�
 双击工程根目录的“开始性能测试.cmd”，按窗口提示完成4组配置、每组3次30秒采集。
 详细步骤和指标边界见 docs/performance-test-guide.md。结果保存在 evidence/experiments/。
 2026-10-28已完成5秒工具检查（86帧），明确不计正式实验；正式数据仍待用户固定场景采集。
+
+
+## Trace 与背压测试入口
+
+2026-11-27已增加三种CameraX背压配置、摄像头捕获回调和各阶段Trace。新版本已安装，三种策略的真机切换检查通过。
+正式测试：双击“开始背压测试.cmd”，按提示固定双进程、检测2线程，分别选择只取最新帧、阻塞队列1、阻塞队列4；每组3次30秒。
+系统诊断：双击“记录系统Trace.cmd”，采集并在本地解析Perfetto；需人工核对质量标记，不能将存在丢弃的Trace称为无损。
+详细说明与当前证据范围见docs/os-mechanisms.md。正式背压结果保存到evidence/backpressure/，不覆盖此前性能实验。
+Perfetto官方分析程序及下载包位于tools/perfetto/，均在E盘；大型Trace和工具二进制不纳入源码提交，原始文件仍保留在工程目录。

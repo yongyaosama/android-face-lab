@@ -18,3 +18,8 @@ local.properties
 /models/buffalo_sc.zip
 **/__pycache__/
 *.bak
+/tools/perfetto/*.exe
+/tools/perfetto/*.zip
+/tools/perfetto/release.json
+/evidence/traces/
+/.idea/

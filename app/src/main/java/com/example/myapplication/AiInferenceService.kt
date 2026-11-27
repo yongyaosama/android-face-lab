@@ -44,8 +44,13 @@ class AiInferenceService : Service() {
                 } else if(!permits.tryAcquire()) {
                     reply(Bundle().apply { putString("error","busy") })
                 } else {
+                    val cookie=request.getLong("id").toInt()
+                    PipelineTrace.counter("FaceLab.ServicePermits",permits.availablePermits().toLong())
+                    PipelineTrace.begin("FaceLab.ServiceQueue",cookie)
                     try {
                         executor.execute {
+                            PipelineTrace.end("FaceLab.ServiceQueue",cookie)
+                            Trace.beginSection("FaceLab.ServiceFrame")
                             val started=SystemClock.elapsedRealtimeNanos()
                             val response=Bundle()
                             try {
@@ -53,10 +58,10 @@ class AiInferenceService : Service() {
                                 require(requestedThreads in listOf(1,2,4))
                                 if(detector==null || requestedThreads!=threads) {
                                     detector?.close(); detector=null; threads=requestedThreads
-                                    detector=ScrfdDetector(this,threads)
+                                    detector=PipelineTrace.section("FaceLab.SCRFDLoad") { ScrfdDetector(this,threads) }
                                 }
-                                val image=BitmapFactory.decodeByteArray(jpeg,0,jpeg.size) ?: error("图像解码失败")
-                                try { AiProtocol.putDetection(response,detector!!.detect(image)) }
+                                val image=PipelineTrace.section("FaceLab.Decode") { BitmapFactory.decodeByteArray(jpeg,0,jpeg.size) } ?: error("图像解码失败")
+                                try { AiProtocol.putDetection(response,PipelineTrace.section("FaceLab.SCRFD") { detector!!.detect(image) }) }
                                 finally { image.recycle() }
                                 response.putInt("aiTid",Process.myTid())
                                 response.putInt("threads",threads)
@@ -71,11 +76,15 @@ class AiInferenceService : Service() {
                                 response.putLong("startedNs",started)
                                 response.putLong("finishedNs",SystemClock.elapsedRealtimeNanos())
                                 permits.release()
-                                reply(response)
+                                PipelineTrace.counter("FaceLab.ServicePermits",permits.availablePermits().toLong())
+                                try { PipelineTrace.section("FaceLab.BinderReply") { reply(response) } }
+                                finally { Trace.endSection() }
                             }
                         }
                     } catch(error: java.util.concurrent.RejectedExecutionException) {
-                        permits.release(); reply(Bundle().apply { putString("error","服务正在关闭") })
+                        PipelineTrace.end("FaceLab.ServiceQueue",cookie)
+                        permits.release(); PipelineTrace.counter("FaceLab.ServicePermits",1L)
+                        reply(Bundle().apply { putString("error","服务正在关闭") })
                     }
                 }
             }

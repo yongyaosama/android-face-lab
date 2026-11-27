@@ -2,6 +2,18 @@ import unittest
 from performance import percentile, parse_frame, parse_ipc, summarize
 
 class RecorderTest(unittest.TestCase):
+    def test_sensor_clock_must_be_comparable(self):
+        line='I FaceLabFrame: frame=1 request=2 mode=dual threads=2 begin_ns=1000000 ready_ns=3000000 ui_ns=4000000 detection_ms=1 pad_ms=0.2 recognition_ms=-1 live=0.1 allowed=false faces=1 client_pid=10 ai_pid=20 sensor_ns=500000 sensor_age_ms=0.5'
+        unknown=parse_frame(line+' sensor_realtime=false')
+        self.assertEqual(unknown['sensor_to_ui_ms'],-1)
+        self.assertEqual(unknown['sensor_age_ms'],-1)
+        valid=parse_frame(line+' sensor_realtime=true')
+        self.assertEqual(valid['sensor_to_ui_ms'],3.5)
+    def test_policy_mismatch_is_rejected(self):
+        frame={'policy':'block4','epoch':1,'mode':'dual','threads':2,'client_pid':10,'ai_pid':20,'allowed':'true','faces':1,'recognition_ms':3,'callback_to_ui_ms':10,'processing_ms':9,'ui_wait_apply_ms':1,'detection_ms':4,'pad_ms':2,'request':1}
+        ipc={'client_pid':10,'id':1,'rtt_ms':5,'service_queue_ms':0}
+        result=summarize([frame]*25,[ipc],30,'dual',2,False,'latest')
+        self.assertIn('wrong_or_mixed_policy',result['quality_issues'])
     def test_empty_log_has_specific_diagnosis(self):
         result=summarize([],[],30,'dual',4)
         self.assertFalse(result['valid_for_controlled_comparison'])

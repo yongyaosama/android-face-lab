@@ -8,6 +8,8 @@ ADB=Path(r'E:\operationwork\Android\SDK\platform-tools\adb.exe')
 PACKAGE='com.example.myapplication'
 FLAGS=getattr(subprocess,'CREATE_NO_WINDOW',0)
 ISSUE_LABELS={
+'camera_stream_restarted':'记录中摄像头重新绑定，请不要旋转或切后台',
+'wrong_or_mixed_policy':'背压策略与要求不符，请确认安装了新版本并选择正确策略',
 'no_frame_logs':'没有逐帧日志，请先检查日志开关和App运行状态',
 'fewer_than_20_frames':'有效帧太少，请检查App是否在预览并正常推理',
 'wrong_or_mixed_mode':'进程模式不正确或记录中切换了模式',
@@ -47,6 +49,11 @@ def parse_frame(line):
         for key in ('frame','request','threads','begin_ns','ready_ns','ui_ns','faces','client_pid','ai_pid'): data[key]=int(data[key])
         for key in ('detection_ms','pad_ms','recognition_ms','live'): data[key]=float(data[key])
         if not data['begin_ns']<=data['ready_ns']<=data['ui_ns']: return None
+        data['policy']=data.get('policy','legacy')
+        data['sensor_age_ms']=float(data.get('sensor_age_ms',-1)) if data.get('sensor_realtime')=='true' else -1.0
+        sensor_ns=int(data.get('sensor_ns',-1))
+        data['sensor_to_ui_ms']=(data['ui_ns']-sensor_ns)/1e6 if data.get('sensor_realtime')=='true' and 0<sensor_ns<=data['begin_ns'] else -1.0
+        for field in ('epoch','captures','callbacks','input_width','input_height'): data[field]=int(data.get(field,-1))
         data['processing_ms']=(data['ready_ns']-data['begin_ns'])/1e6
         data['callback_to_ui_ms']=(data['ui_ns']-data['begin_ns'])/1e6
         data['ui_wait_apply_ms']=(data['ui_ns']-data['ready_ns'])/1e6
@@ -65,8 +72,11 @@ def parse_ipc(line):
         return data
     except (KeyError,ValueError): return None
 
-def summarize(frames,ipc,duration,mode=None,threads=None,smoke=False):
+def summarize(frames,ipc,duration,mode=None,threads=None,smoke=False,policy=None):
     issues=[]
+    policies=sorted({r.get('policy','legacy') for r in frames})
+    if frames and policies!=['legacy'] and len({r.get('epoch',-1) for r in frames})>1: issues.append('camera_stream_restarted')
+    if frames and policy and policies!=[policy]: issues.append('wrong_or_mixed_policy')
     if not frames: issues.append('no_frame_logs')
     elif len(frames)<20: issues.append('fewer_than_20_frames')
     modes=sorted({r['mode'] for r in frames}); thread_counts=sorted({r['threads'] for r in frames})
@@ -83,6 +93,7 @@ def summarize(frames,ipc,duration,mode=None,threads=None,smoke=False):
     coverage=sum((r['client_pid'],r['request']) in ipc_keys for r in frames)/max(1,len(frames))
     if frames and coverage<.95: issues.append('ipc_log_coverage_below_95_percent')
     return {'sample_count':len(frames),'duration_seconds':duration,'effective_ui_updates_fps':len(frames)/duration,
+            'observed_policies':policies,'sensor_age_ms':describe([r.get('sensor_age_ms',-1) for r in frames]),'sensor_to_ui_ms':describe([r.get('sensor_to_ui_ms',-1) for r in frames]),
             'observed_modes':modes,'observed_threads':thread_counts,'full_pipeline_ratio':ratio,'ipc_log_coverage':coverage,
             'callback_to_ui_ms':describe([r['callback_to_ui_ms'] for r in frames]),
             'processing_ms':describe([r['processing_ms'] for r in frames]),
@@ -115,7 +126,7 @@ class Device:
         return result.stdout
     def enable_project_logs(self):
         # Only app-specific tags. Do not alter global log.tag or other apps.
-        for tag in ('FaceLabFrame','FaceLabIPC','FaceLabPAD','FaceLabDetection'):
+        for tag in ('FaceLabFrame','FaceLabIPC','FaceLabPAD','FaceLabDetection','FaceLabCamera'):
             key='log.tag.'+tag
             previous=self.run('shell','getprop',key).strip()
             if key not in self.log_settings: self.log_settings[key]={'before':previous,'requested':'I'}
@@ -159,11 +170,12 @@ class Device:
             entries.append({'process':name,'pid':int(pid),'pss_kib':int(match.group(1)) if match else None})
         return entries
 
-def capture(device,out,seconds=30,mode=None,threads=None,smoke=False):
+def capture(device,out,seconds=30,mode=None,threads=None,smoke=False,policy=None):
     device.enable_project_logs()
     if not device.has_recent_frames(): raise RuntimeError('录制前没有近期逐帧日志，请重新打开App并检查预览；已停止本次空录。')
     out.mkdir(parents=True,exist_ok=False)
     metadata={'started_local':datetime.now().astimezone().isoformat(),'serial':device.serial,'expected_mode':mode,'expected_threads':threads,'seconds':seconds,'scene':'uncontrolled' if smoke else 'single_registered_live_user_instructed_not_independently_verified'}
+    metadata['expected_policy']=policy
     metadata['app_log_settings']=device.log_settings
     metadata['model']=device.run('shell','getprop','ro.product.model').strip()
     metadata['android']=device.run('shell','getprop','ro.build.version.release').strip()
@@ -202,7 +214,7 @@ def capture(device,out,seconds=30,mode=None,threads=None,smoke=False):
     metadata['device_window_start_ns']=start_ns; metadata['device_window_end_ns']=end_ns
     write_csv(out/'frames.csv',frames); write_csv(out/'ipc.csv',ipc)
     write_csv(out/'memory.csv',[dict(stage=stage,**row) for stage in ('before','after') for row in metadata['memory_'+stage]])
-    summary=summarize(frames,ipc,seconds,mode,threads,smoke)
+    summary=summarize(frames,ipc,seconds,mode,threads,smoke,policy)
     if interrupted: summary['quality_issues'].append('user_interrupted'); summary['valid_for_controlled_comparison']=False
     if stopped_early: summary['quality_issues'].append('logcat_stopped_early'); summary['valid_for_controlled_comparison']=False
     if metadata['foreground_before'] and not any(PACKAGE+'/' in s for s in metadata['foreground_before']):

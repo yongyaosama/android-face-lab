@@ -113,11 +113,12 @@ class DetectorGateway(context: Context,private val notice: (String)->Unit) : Aut
         if(!permits.tryAcquire()) { rejected.incrementAndGet(); error("在途任务已满，丢弃本帧") }
         val id=sequence.incrementAndGet()
         try {
+            PipelineTrace.counter("FaceLab.ClientPermits",permits.availablePermits().toLong())
             val begin=SystemClock.elapsedRealtimeNanos()
-            val jpeg=ByteArrayOutputStream().use { buffer ->
+            val jpeg=PipelineTrace.section("FaceLab.JpegEncode") { ByteArrayOutputStream().use { buffer ->
                 check(source.compress(Bitmap.CompressFormat.JPEG,90,buffer))
                 buffer.toByteArray()
-            }
+            } }
             lastEncodeMs=(SystemClock.elapsedRealtimeNanos()-begin)/1e6
             lastBytes=jpeg.size
             if(jpeg.size>AiProtocol.MAX_JPEG) { rejected.incrementAndGet(); error("图像超过192KiB传输上限，本帧已丢弃") }
@@ -144,10 +145,10 @@ class DetectorGateway(context: Context,private val notice: (String)->Unit) : Aut
                     try {
                         if(localDetector==null || localThreads!=threads) {
                             localDetector?.close(); localDetector=null; localThreads=threads
-                            localDetector=ScrfdDetector(context,threads)
+                            localDetector=PipelineTrace.section("FaceLab.SCRFDLoad") { ScrfdDetector(context,threads) }
                         }
-                        val image=BitmapFactory.decodeByteArray(jpeg,0,jpeg.size) ?: error("图像解码失败")
-                        try { AiProtocol.putDetection(bundle,localDetector!!.detect(image)) } finally { image.recycle() }
+                        val image=PipelineTrace.section("FaceLab.Decode") { BitmapFactory.decodeByteArray(jpeg,0,jpeg.size) } ?: error("图像解码失败")
+                        try { AiProtocol.putDetection(bundle,PipelineTrace.section("FaceLab.SCRFD") { localDetector!!.detect(image) }) } finally { image.recycle() }
                         bundle.putInt("pid",Process.myPid()); bundle.putInt("aiTid",Process.myTid())
                         bundle.putLong("receivedNs",received); bundle.putLong("startedNs",received)
                         bundle.putLong("finishedNs",SystemClock.elapsedRealtimeNanos())
@@ -156,7 +157,7 @@ class DetectorGateway(context: Context,private val notice: (String)->Unit) : Aut
                     pending.remove(id)?.complete(bundle)
                 }
             }
-            val reply=try { future.get(8,TimeUnit.SECONDS) }
+            val reply=try { PipelineTrace.section("FaceLab.WaitDetection") { future.get(8,TimeUnit.SECONDS) } }
             catch(error: java.util.concurrent.TimeoutException) { timeouts.incrementAndGet(); error("推理超时8秒，许可已释放，可重试") }
             val receivedNs=SystemClock.elapsedRealtimeNanos()
             reply.getString("error")?.let { error(it) }
@@ -171,14 +172,15 @@ class DetectorGateway(context: Context,private val notice: (String)->Unit) : Aut
             return AiProtocol.getDetection(reply)
         } finally {
             pending.remove(id); permits.release()
+            PipelineTrace.counter("FaceLab.ClientPermits",permits.availablePermits().toLong())
         }
     }
     fun summary(cameraTid: Int): String = String.format(Locale.US,
-        "模式：%s\n服务：%s\nUI PID %d / 主线程 TID %d\n摄像头分析 TID %d\n检测模型 PID %d / 推理 TID %d\nPAD与识别：UI进程后台分析线程\n检测ORT推理线程数 %d\n请求 %d / 完成 %d / 拒绝 %d / 超时 %d\n信号量许可 %d / 在途 %d（线程级）\nJPEG %.1f KiB / 编码 %.1f ms\n请求往返 %.1f ms / 服务队列 %.1f ms\n传输与回调派发估算 %.1f ms\nUI进程 PSS %.1f MiB / AI进程PSS %.1f MiB\n拒绝数不等于摄像头硬件丢帧数；往返含模型执行。",
+        "模式：%s\n服务：%s\nUI PID %d / 主线程 TID %d\n摄像头分析 TID %d\n检测模型 PID %d / 推理 TID %d\nPAD与识别：UI进程后台分析线程\n检测ORT推理线程数 %d\n请求 %d / 完成 %d / 拒绝 %d / 超时 %d\n信号量许可 %d / 在途 %d（线程级）\nJPEG %.1f KiB / 编码 %.1f ms\n请求往返 %.1f ms / 服务队列 %.1f ms\n传输与回调派发估算 %.1f ms\nUI进程 PSS %.1f MiB / AI进程PSS %s\n拒绝数不等于摄像头硬件丢帧数；往返含模型执行。",
         if(dual) "双进程 Binder/Messenger" else "单进程 Executor",connectionState,
         Process.myPid(),Process.myTid(),cameraTid,modelPid,aiTid,threadCount,
         sent.get(),completed.get(),rejected.get(),timeouts.get(),permits.availablePermits(),1-permits.availablePermits(),
-        lastBytes/1024.0,lastEncodeMs,lastRttMs,lastQueueMs,lastTransportMs,Debug.getPss()/1024.0,if(dual) servicePssKb/1024.0 else 0.0)
+        lastBytes/1024.0,lastEncodeMs,lastRttMs,lastQueueMs,lastTransportMs,Debug.getPss()/1024.0,if(dual) String.format(Locale.US,"%.1f MiB",servicePssKb/1024.0) else "未采集（可能仍有缓存进程）")
     override fun close() {
         closed=true; stop()
         localExecutor.execute { localDetector?.close(); localDetector=null }; localExecutor.shutdown()
