@@ -89,3 +89,5 @@ Gradle自动缓存位于 C:\Users\29639\.gradle\caches；pip也可能产生C盘�
 系统诊断：双击“记录系统Trace.cmd”，采集并在本地解析Perfetto；需人工核对质量标记，不能将存在丢弃的Trace称为无损。
 详细说明与当前证据范围见docs/os-mechanisms.md。正式背压结果保存到evidence/backpressure/，不覆盖此前性能实验。
 Perfetto官方分析程序及下载包位于tools/perfetto/，均在E盘；大型Trace和工具二进制不纳入源码提交，原始文件仍保留在工程目录。
+
+2026-11-27正式背压首轮已完成：9次30秒、2746帧，原始日志与CSV/汇总复算无不一致。只取最新帧实时性最好，保留默认配置；详细结果和边界见evidence/analysis/backpressure-20261127-093323/背压测试分析.md。
