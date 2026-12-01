@@ -1,0 +1,6 @@
+--------- beginning of main
+10-28 21:00:27.706 17340 17942 I FaceLabRecognition: model_loaded input=[-1, 3, 112, 112] embedding=512 synthetic_repeat_cosine=1.0
+10-28 21:00:43.576 17340 17942 I FaceLabRecognition: enrollment_saved template_count=1
+10-28 21:00:53.115 17340 18493 I FaceLabRecognition: model_loaded input=[-1, 3, 112, 112] embedding=512 synthetic_repeat_cosine=1.0
+10-28 21:00:55.822 18552 18899 I FaceLabRecognition: model_loaded input=[-1, 3, 112, 112] embedding=512 synthetic_repeat_cosine=1.0
+10-28 21:01:16.647 19898 20141 I FaceLabRecognition: model_loaded input=[-1, 3, 112, 112] embedding=512 synthetic_repeat_cosine=1.0

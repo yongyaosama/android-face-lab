@@ -23,3 +23,7 @@ local.properties
 /tools/perfetto/release.json
 /evidence/traces/
 /.idea/
+/.kotlin/
+/auto.cnf
+/binlog.index
+/bmh.err

@@ -1,0 +1,26 @@
+--------- beginning of main
+10-28 20:53:02.332  1967  2856 I FaceLabDetection: t_ms=238849408 SCRFD-500M | 320×320 | CPU 2线程
+10-28 20:53:02.332  1967  2856 I FaceLabDetection: 人脸 1 | 已分析 551帧 | 有效检测 19.9 FPS
+10-28 20:53:02.332  1967  2856 I FaceLabDetection: 预处理 1.7 / 推理 15.7 / 后处理 0.3 ms
+10-28 20:53:02.332  1967  2856 I FaceLabDetection: 本帧处理 25.7 ms（不含显示与排队）
+10-28 20:53:02.332  1967  2856 I FaceLabDetection: PID 1967 | 分析及推理 TID 2856
+10-28 20:53:03.343  1967  2856 I FaceLabDetection: t_ms=238850419 SCRFD-500M | 320×320 | CPU 2线程
+10-28 20:53:03.343  1967  2856 I FaceLabDetection: 人脸 1 | 已分析 571帧 | 有效检测 19.8 FPS
+10-28 20:53:03.343  1967  2856 I FaceLabDetection: 预处理 3.1 / 推理 16.5 / 后处理 0.4 ms
+10-28 20:53:03.343  1967  2856 I FaceLabDetection: 本帧处理 26.9 ms（不含显示与排队）
+10-28 20:53:03.343  1967  2856 I FaceLabDetection: PID 1967 | 分析及推理 TID 2856
+10-28 20:53:04.348  1967  2856 I FaceLabDetection: t_ms=238851423 SCRFD-500M | 320×320 | CPU 2线程
+10-28 20:53:04.348  1967  2856 I FaceLabDetection: 人脸 0 | 已分析 592帧 | 有效检测 20.9 FPS
+10-28 20:53:04.348  1967  2856 I FaceLabDetection: 预处理 3.4 / 推理 18.4 / 后处理 0.3 ms
+10-28 20:53:04.348  1967  2856 I FaceLabDetection: 本帧处理 28.5 ms（不含显示与排队）
+10-28 20:53:04.348  1967  2856 I FaceLabDetection: PID 1967 | 分析及推理 TID 2856
+10-28 20:53:05.349  1967  2856 I FaceLabDetection: t_ms=238852425 SCRFD-500M | 320×320 | CPU 2线程
+10-28 20:53:05.349  1967  2856 I FaceLabDetection: 人脸 0 | 已分析 617帧 | 有效检测 25.0 FPS
+10-28 20:53:05.349  1967  2856 I FaceLabDetection: 预处理 2.8 / 推理 10.1 / 后处理 0.3 ms
+10-28 20:53:05.349  1967  2856 I FaceLabDetection: 本帧处理 20.4 ms（不含显示与排队）
+10-28 20:53:05.349  1967  2856 I FaceLabDetection: PID 1967 | 分析及推理 TID 2856
+10-28 20:53:06.387  1967  2856 I FaceLabDetection: t_ms=238853462 SCRFD-500M | 320×320 | CPU 2线程
+10-28 20:53:06.387  1967  2856 I FaceLabDetection: 人脸 0 | 已分析 643帧 | 有效检测 25.1 FPS
+10-28 20:53:06.387  1967  2856 I FaceLabDetection: 预处理 2.5 / 推理 15.1 / 后处理 0.2 ms
+10-28 20:53:06.387  1967  2856 I FaceLabDetection: 本帧处理 23.8 ms（不含显示与排队）
+10-28 20:53:06.387  1967  2856 I FaceLabDetection: PID 1967 | 分析及推理 TID 2856

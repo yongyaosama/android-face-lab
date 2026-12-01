@@ -1,0 +1,43 @@
+--------- beginning of main
+10-28 21:12:56.392 30529 30572 I FaceLabPAD: model_loaded MiniFASNetV2 input=1x3x80x80 BGR raw_0_255 live_index=1
+10-28 21:12:57.526 30614 30831 I FaceLabPAD: model_loaded MiniFASNetV2 input=1x3x80x80 BGR raw_0_255 live_index=1
+10-28 21:12:58.368 30614 30831 I FaceLabPAD: t_ms=240045444 live=0.9993634 allowed=false stable=3 inference_ms=2.074844
+10-28 21:12:59.389 30614 30831 I FaceLabPAD: t_ms=240046464 live=0.9995767 allowed=true stable=5 inference_ms=2.841094
+10-28 21:13:00.391 30614 30831 I FaceLabPAD: t_ms=240047466 live=0.9937375 allowed=true stable=5 inference_ms=4.012813
+10-28 21:13:01.392 30614 30831 I FaceLabPAD: t_ms=240048468 live=0.9996274 allowed=false stable=1 inference_ms=4.194583
+10-28 21:13:29.516 30614 30831 I FaceLabPAD: t_ms=240076592 live=0.46173874 allowed=false stable=0 inference_ms=9.791459
+10-28 21:13:30.532 30614 30831 I FaceLabPAD: t_ms=240077607 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:31.569 30614 30831 I FaceLabPAD: t_ms=240078645 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:32.577 30614 30831 I FaceLabPAD: t_ms=240079652 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:33.596 30614 30831 I FaceLabPAD: t_ms=240080671 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:34.596 30614 30831 I FaceLabPAD: t_ms=240081671 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:35.596 30614 30831 I FaceLabPAD: t_ms=240082672 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:36.611 30614 30831 I FaceLabPAD: t_ms=240083687 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:37.641 30614 30831 I FaceLabPAD: t_ms=240084716 live=0.96973056 allowed=false stable=4 inference_ms=3.28224
+10-28 21:13:38.659 30614 30831 I FaceLabPAD: t_ms=240085734 live=0.99680525 allowed=true stable=5 inference_ms=2.293594
+10-28 21:13:39.667 30614 30831 I FaceLabPAD: t_ms=240086742 live=0.9783717 allowed=true stable=5 inference_ms=3.430937
+10-28 21:13:40.670 30614 30831 I FaceLabPAD: t_ms=240087746 live=0.98594517 allowed=true stable=5 inference_ms=3.69625
+10-28 21:13:41.674 30614 30831 I FaceLabPAD: t_ms=240088750 live=0.9893117 allowed=true stable=5 inference_ms=3.52526
+10-28 21:13:42.681 30614 30831 I FaceLabPAD: t_ms=240089757 live=0.9876765 allowed=true stable=5 inference_ms=3.29099
+10-28 21:13:43.694 30614 30831 I FaceLabPAD: t_ms=240090770 live=0.99427813 allowed=true stable=5 inference_ms=3.668438
+10-28 21:13:44.705 30614 30831 I FaceLabPAD: t_ms=240091781 live=0.9934069 allowed=true stable=5 inference_ms=3.537552
+10-28 21:13:45.741 30614 30831 I FaceLabPAD: t_ms=240092816 live=0.960945 allowed=true stable=5 inference_ms=3.043125
+10-28 21:13:46.780 30614 30831 I FaceLabPAD: t_ms=240093855 live=0.92681944 allowed=false stable=1 inference_ms=3.147969
+10-28 21:13:47.792 30614 30831 I FaceLabPAD: t_ms=240094867 live=0.9921954 allowed=true stable=5 inference_ms=3.527864
+10-28 21:13:48.848 30614 30831 I FaceLabPAD: t_ms=240095924 live=0.9965859 allowed=true stable=5 inference_ms=3.174583
+10-28 21:13:49.851 30614 30831 I FaceLabPAD: t_ms=240096926 live=0.9974264 allowed=true stable=5 inference_ms=3.709583
+10-28 21:13:50.863 30614 30831 I FaceLabPAD: t_ms=240097938 live=0.99680024 allowed=true stable=5 inference_ms=3.693854
+10-28 21:13:51.911 30614 30831 I FaceLabPAD: t_ms=240098986 live=0.9973092 allowed=true stable=5 inference_ms=5.073594
+10-28 21:13:52.912 30614 30831 I FaceLabPAD: t_ms=240099987 live=0.979239 allowed=true stable=5 inference_ms=4.064896
+10-28 21:13:53.916 30614 30831 I FaceLabPAD: t_ms=240100991 live=0.9912206 allowed=true stable=5 inference_ms=3.092708
+10-28 21:13:54.916 30614 30831 I FaceLabPAD: t_ms=240101992 live=0.99958163 allowed=true stable=5 inference_ms=2.979739
+10-28 21:13:55.921 30614 30831 I FaceLabPAD: t_ms=240102997 live=0.9993241 allowed=true stable=5 inference_ms=3.026355
+10-28 21:13:56.945 30614 30831 I FaceLabPAD: t_ms=240104021 live=0.9966289 allowed=true stable=5 inference_ms=3.291406
+10-28 21:13:57.974 30614 30831 I FaceLabPAD: t_ms=240105049 live=0.9546709 allowed=true stable=5 inference_ms=2.960052
+10-28 21:13:58.975 30614 30831 I FaceLabPAD: t_ms=240106050 live=null allowed=false stable=0 inference_ms=null
+10-28 21:13:59.985 30614 30831 I FaceLabPAD: t_ms=240107061 live=0.9739117 allowed=false stable=2 inference_ms=3.188281
+10-28 21:14:01.031 30614 30831 I FaceLabPAD: t_ms=240108107 live=null allowed=false stable=0 inference_ms=null
+10-28 21:14:02.069 30614 30831 I FaceLabPAD: t_ms=240109145 live=null allowed=false stable=0 inference_ms=null
+10-28 21:14:03.280 30614 30831 I FaceLabPAD: t_ms=240110356 live=null allowed=false stable=0 inference_ms=null
+10-28 21:14:04.326 30614 30831 I FaceLabPAD: t_ms=240111402 live=null allowed=false stable=0 inference_ms=null
+10-28 21:14:05.331 30614 30831 I FaceLabPAD: t_ms=240112407 live=0.9156474 allowed=false stable=1 inference_ms=2.506719

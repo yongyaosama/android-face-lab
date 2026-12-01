@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="6" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-27T01:59:41" hostname="localhost">
+  <testsuite name="com.example.myapplication.BackpressureSmokeTest" tests="1" failures="1" errors="0" skipped="0" time="61.918" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="allCameraPoliciesContinueProducingFrames" classname="com.example.myapplication.BackpressureSmokeTest" time="61.918">
+      <failure>java.lang.RuntimeException: Could not launch intent Intent { flg=0x14008000 cmp=com.example.myapplication/.MainActivity } within 45000 milliseconds. Perhaps the main thread has not gone idle within a reasonable amount of time? There could be an animation or something constantly repainting the screen. Or the activity is doing network calls on creation? See the threaddump logs. For your reference the last time the event queue was idle before your activity launch request was 1795744708410 and now the last time the queue went idle was: 1795744708410. If these numbers are the same your activity might be hogging the event queue.
+	at androidx.test.runner.MonitoringInstrumentation.startActivitySync(MonitoringInstrumentation.java:550)
+	at com.example.myapplication.BackpressureSmokeTest.allCameraPoliciesContinueProducingFrames(BackpressureSmokeTest.kt:17)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.example.myapplication.ExampleInstrumentedTest" tests="1" failures="0" errors="0" skipped="0" time="2.022" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="useAppContext" classname="com.example.myapplication.ExampleInstrumentedTest" time="2.022" />
+  </testsuite>
+  <testsuite name="com.example.myapplication.GatewayModeTest" tests="1" failures="0" errors="0" skipped="0" time="1.476" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="singleDualModesAndServiceCrashRecovery" classname="com.example.myapplication.GatewayModeTest" time="1.476" />
+  </testsuite>
+  <testsuite name="com.example.myapplication.IpcContractTest" tests="1" failures="0" errors="0" skipped="0" time="0.175" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="binderServiceHasIndependentPidAndReturnsTimedDetection" classname="com.example.myapplication.IpcContractTest" time="0.175" />
+  </testsuite>
+  <testsuite name="com.example.myapplication.PadParityTest" tests="1" failures="0" errors="0" skipped="0" time="0.058" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="androidOutputsMatchPythonForThreeSyntheticPatches" classname="com.example.myapplication.PadParityTest" time="0.058" />
+  </testsuite>
+  <testsuite name="com.example.myapplication.TemplatePersistenceTest" tests="1" failures="0" errors="0" skipped="0" time="0.012" timestamp="2026-11-27T01:59:41" hostname="localhost">
+    <properties>
+      <property name="device" value="10AEBT3Z3E00297" />
+    </properties>
+    <testcase name="syntheticTemplateSurvivesReloadRejectsSameNameAndDeletes" classname="com.example.myapplication.TemplatePersistenceTest" time="0.012" />
+  </testsuite>
+</testsuites>

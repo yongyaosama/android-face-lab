@@ -1,0 +1,81 @@
+{
+  "sample_count": 526,
+  "duration_seconds": 30,
+  "effective_ui_updates_fps": 17.533333333333335,
+  "observed_modes": [
+    "single"
+  ],
+  "observed_threads": [
+    2
+  ],
+  "full_pipeline_ratio": 1.0,
+  "ipc_log_coverage": 1.0,
+  "callback_to_ui_ms": {
+    "n": 526,
+    "mean": 58.573689171102664,
+    "p50": 57.726406499999996,
+    "p95": 71.15723925,
+    "min": 44.037396,
+    "max": 85.391927
+  },
+  "processing_ms": {
+    "n": 526,
+    "mean": 55.781827347908745,
+    "p50": 54.049557,
+    "p95": 67.24130149999999,
+    "min": 42.432813,
+    "max": 80.031302
+  },
+  "ui_wait_apply_ms": {
+    "n": 526,
+    "mean": 2.7918618231939165,
+    "p50": 1.629661,
+    "p95": 10.185012749999999,
+    "min": 0.948958,
+    "max": 19.413698
+  },
+  "detection_ms": {
+    "n": 526,
+    "mean": 17.950474184410645,
+    "p50": 18.3844795,
+    "p95": 22.28694,
+    "min": 10.961094,
+    "max": 31.879896
+  },
+  "pad_ms": {
+    "n": 526,
+    "mean": 4.2925179334600765,
+    "p50": 4.143255,
+    "p95": 5.16516875,
+    "min": 3.370313,
+    "max": 6.990937
+  },
+  "recognition_feature_ms": {
+    "n": 526,
+    "mean": 19.970656062737643,
+    "p50": 16.846328,
+    "p95": 28.307344,
+    "min": 13.43625,
+    "max": 33.897552
+  },
+  "request_rtt_ms": {
+    "n": 526,
+    "mean": 22.430243486692017,
+    "p50": 22.613307,
+    "p95": 27.7514975,
+    "min": 14.934687,
+    "max": 39.309427
+  },
+  "service_queue_ms": {
+    "n": 526,
+    "mean": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "quality_issues": [],
+  "valid_for_controlled_comparison": true,
+  "purpose": "user_controlled_trial",
+  "limits": "Callback-to-UI is not sensor-to-display latency. UI assignment is not physical screen presentation. Recognition timing includes preprocessing. Skipped stages are excluded, never filled with zero."
+}

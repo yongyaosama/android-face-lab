@@ -1,0 +1,100 @@
+{
+  "sample_count": 351,
+  "duration_seconds": 30,
+  "effective_ui_updates_fps": 11.7,
+  "observed_policies": [
+    "block4"
+  ],
+  "sensor_age_ms": {
+    "n": 351,
+    "mean": 893.5871519829059,
+    "p50": 898.959172,
+    "p95": 963.3426919999999,
+    "min": 775.974432,
+    "max": 984.383657
+  },
+  "sensor_to_ui_ms": {
+    "n": 351,
+    "mean": 980.6594298433048,
+    "p50": 988.683236,
+    "p95": 1053.617146,
+    "min": 857.476516,
+    "max": 1080.97949
+  },
+  "observed_modes": [
+    "dual"
+  ],
+  "observed_threads": [
+    2
+  ],
+  "full_pipeline_ratio": 1.0,
+  "ipc_log_coverage": 1.0,
+  "callback_to_ui_ms": {
+    "n": 351,
+    "mean": 87.07227786039886,
+    "p50": 87.187031,
+    "p95": 99.664427,
+    "min": 64.402448,
+    "max": 110.939062
+  },
+  "processing_ms": {
+    "n": 351,
+    "mean": 84.4596368974359,
+    "p50": 84.459479,
+    "p95": 96.734713,
+    "min": 62.966146,
+    "max": 109.320364
+  },
+  "ui_wait_apply_ms": {
+    "n": 351,
+    "mean": 2.612640962962963,
+    "p50": 1.558802,
+    "p95": 9.259635,
+    "min": 1.141979,
+    "max": 15.858906
+  },
+  "detection_ms": {
+    "n": 351,
+    "mean": 22.952931512820513,
+    "p50": 23.777396,
+    "p95": 26.77263,
+    "min": 15.057864,
+    "max": 33.330468
+  },
+  "pad_ms": {
+    "n": 351,
+    "mean": 5.325470686609687,
+    "p50": 5.159688,
+    "p95": 6.387109499999999,
+    "min": 4.584531,
+    "max": 7.078854
+  },
+  "recognition_feature_ms": {
+    "n": 351,
+    "mean": 32.193429296296294,
+    "p50": 31.914895,
+    "p95": 36.475885500000004,
+    "min": 20.621042,
+    "max": 39.872916
+  },
+  "request_rtt_ms": {
+    "n": 351,
+    "mean": 32.53737237037037,
+    "p50": 33.244219,
+    "p95": 42.748385,
+    "min": 21.08802,
+    "max": 51.519063
+  },
+  "service_queue_ms": {
+    "n": 351,
+    "mean": 0.2366065811965812,
+    "p50": 0.185208,
+    "p95": 0.4220835,
+    "min": 0.141771,
+    "max": 2.238333
+  },
+  "quality_issues": [],
+  "valid_for_controlled_comparison": true,
+  "purpose": "user_controlled_trial",
+  "limits": "Callback-to-UI is not sensor-to-display latency. UI assignment is not physical screen presentation. Recognition timing includes preprocessing. Skipped stages are excluded, never filled with zero."
+}

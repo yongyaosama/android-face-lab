@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.example.myapplication.BackpressureSmokeTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.example.myapplication.BackpressureSmokeTest:
+INSTRUMENTATION_STATUS: test=allCameraPoliciesContinueProducingFrames
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.example.myapplication.BackpressureSmokeTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: No processed frame after policy latest
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.example.myapplication.BackpressureSmokeTest.allCameraPoliciesContinueProducingFrames(BackpressureSmokeTest.kt:29)
+
+INSTRUMENTATION_STATUS: stream=
+Error in allCameraPoliciesContinueProducingFrames(com.example.myapplication.BackpressureSmokeTest):
+java.lang.AssertionError: No processed frame after policy latest
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.example.myapplication.BackpressureSmokeTest.allCameraPoliciesContinueProducingFrames(BackpressureSmokeTest.kt:29)
+
+INSTRUMENTATION_STATUS: test=allCameraPoliciesContinueProducingFrames
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 7.568
+There was 1 failure:
+1) allCameraPoliciesContinueProducingFrames(com.example.myapplication.BackpressureSmokeTest)
+java.lang.AssertionError: No processed frame after policy latest
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.example.myapplication.BackpressureSmokeTest.allCameraPoliciesContinueProducingFrames(BackpressureSmokeTest.kt:29)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

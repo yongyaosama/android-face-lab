@@ -51,6 +51,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var gateway: DetectorGateway
     @Volatile private var cameraTid = 0
     private var framePolicy=FramePolicy.LATEST
+    @Volatile var frameSnapshot=FrameTimings(); private set
+    @Volatile private var pipelineState="等待摄像头"
+    private val policyHandler=android.os.Handler(android.os.Looper.getMainLooper())
+    private var baselineDeadlineMs=0L
+    private val baselineExpiry=Runnable {
+        if(!closing && framePolicy.debugOnly) {
+            chooseFramePolicy(FramePolicy.LATEST)
+            notifyUser("积压实验已到3分钟保护时限，恢复只取最新帧")
+        }
+    }
     private val streamEpoch=java.util.concurrent.atomic.AtomicLong()
     private val traceSequence=java.util.concurrent.atomic.AtomicInteger()
     private val captureEvents=java.util.concurrent.atomic.AtomicLong()
@@ -125,7 +135,7 @@ class MainActivity : AppCompatActivity() {
                 if (closing) return@addListener
                 val p = future.get(); provider=p
                 if (!p.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)) { status.text="没有可用前置摄像头"; return@addListener }
-                val rotation=previewView.display?.rotation ?: 0
+                val rotation=previewView.display?.rotation ?: android.view.Surface.ROTATION_0
                 val preview=Preview.Builder().setTargetRotation(rotation).build()
                 preview.setSurfaceProvider(previewView.surfaceProvider)
                 val epoch=streamEpoch.incrementAndGet()
@@ -147,7 +157,7 @@ class MainActivity : AppCompatActivity() {
                 val analysis=builder.build()
                 analysis.setAnalyzer(cameraExecutor) { image ->
                     val start=SystemClock.elapsedRealtimeNanos()
-                    android.os.Trace.beginSection("FaceLab.AnalyzerCallback")
+                    PipelineTrace.section("FaceLab.AnalyzerCallback") {
                     val cookie=traceSequence.incrementAndGet()
                     PipelineTrace.begin("FaceLab.CallbackToUI",cookie)
                     val traceEnded=java.util.concurrent.atomic.AtomicBoolean(false)
@@ -175,6 +185,7 @@ class MainActivity : AppCompatActivity() {
                             upright=Bitmap.createBitmap(cropped,0,0,cropped.width,cropped.height,matrix,true)
                         }
                         val frameBitmap=requireNotNull(upright)
+                        pipelineState="检测请求 / 等待AI回复"
                         val result=PipelineTrace.section("FaceLab.DetectRequest") { gateway.detect(frameBitmap) }
                         if(!identityAttempted) {
                             identityAttempted=true
@@ -192,12 +203,15 @@ class MainActivity : AppCompatActivity() {
                                 Log.e("FaceLabPAD","PAD initialization failed",error)
                             }
                         }
+                        pipelineState="活体推理"
                         val liveResult=PipelineTrace.section("FaceLab.PAD") {
                             liveness?.process(frameBitmap,result.faces)
                                 ?: LivenessEngine.Result(false,"活体暂不可用：$padError",null,null,0)
                         }
+                        pipelineState="身份特征与匹配"
+                        var recognitionMs: Double?=null
                         val identityText=try {
-                            PipelineTrace.section("FaceLab.Identity") { identity?.process(frameBitmap,result.faces,liveResult.allowed) ?: "识别暂不可用：$identityError" }
+                            PipelineTrace.section("FaceLab.Identity") { (identity?.process(frameBitmap,result.faces,liveResult.allowed) ?: "识别暂不可用：$identityError").also { recognitionMs=identity?.lastFeatureMs } }
                         } catch(error: Exception) {
                             Log.e("FaceLabRecognition","Recognition frame failed",error)
                             "识别处理失败：${error.message}"
@@ -213,14 +227,20 @@ class MainActivity : AppCompatActivity() {
                             "SCRFD-500M | 模式见系统状态",result.faces.size,frames,fps,result.preprocessMs,result.inferenceMs,
                             result.postprocessMs,total,Process.myPid(),Process.myTid())
                         val compact=String.format(Locale.US,"有效分析 %.1f FPS | 检测 %.1f ms | 本帧 %.1f ms\nPID %d | 后台 TID %d",fps,result.inferenceMs,total,Process.myPid(),Process.myTid())
-                        val frameMetrics="frame=$frames request=${gateway.lastRequestId} mode=${if(gateway.dual) "dual" else "single"} threads=${gateway.threadCount} begin_ns=$start ready_ns=$readyNs detection_ms=${result.inferenceMs} pad_ms=${liveResult.inferenceMs ?: -1.0} recognition_ms=${identity?.lastFeatureMs ?: -1.0} live=${liveResult.live ?: -1.0} allowed=${liveResult.allowed} faces=${result.faces.size} client_pid=${Process.myPid()} ai_pid=${gateway.modelPid} policy=${selectedPolicy.key} epoch=$epoch sensor_ns=$sensorNs sensor_realtime=$realtime sensor_age_ms=${sensorAge ?: -1.0} captures=${captureEvents.get()} callbacks=$received input_width=$w input_height=$h"
+                        val frameMetrics="frame=$frames request=${gateway.lastRequestId} mode=${if(gateway.dual) "dual" else "single"} threads=${gateway.threadCount} begin_ns=$start ready_ns=$readyNs detection_ms=${result.inferenceMs} pad_ms=${liveResult.inferenceMs ?: -1.0} recognition_ms=${recognitionMs ?: -1.0} live=${liveResult.live ?: -1.0} allowed=${liveResult.allowed} faces=${result.faces.size} client_pid=${Process.myPid()} ai_pid=${gateway.modelPid} policy=${selectedPolicy.key} epoch=$epoch sensor_ns=$sensorNs sensor_realtime=$realtime sensor_age_ms=${sensorAge ?: -1.0} captures=${captureEvents.get()} callbacks=$received input_width=$w input_height=$h"
+                        pipelineState="等待下一帧 / UI派发"
                         uiPosted=true
                         runOnUiThread {
                             try {
                                 if(!closing && epoch==streamEpoch.get()) PipelineTrace.section("FaceLab.UIApply") {
                                     overlay.update(result.faces,w,h); status.text=compact
                                     padStatus.text=liveResult.text; identityStatus.text=identityText
-                                    Log.i("FaceLabFrame","$frameMetrics ui_ns=${SystemClock.elapsedRealtimeNanos()}")
+                                    val uiNs=SystemClock.elapsedRealtimeNanos()
+                                    frameSnapshot=FrameTimings(gateway.lastRequestId,selectedPolicy.key,epoch,
+                                        result.inferenceMs,result.preprocessMs,result.postprocessMs,
+                                        liveResult.inferenceMs,recognitionMs,total,(uiNs-start)/1e6,
+                                        if(realtime && sensorNs>0L && sensorNs<=start) (uiNs-sensorNs)/1e6 else null,fps,frames)
+                                    Log.i("FaceLabFrame","$frameMetrics ui_ns=$uiNs")
                                 }
                             } finally { finishFrameTrace() }
                         }
@@ -230,17 +250,19 @@ class MainActivity : AppCompatActivity() {
                             windowStart=now; windowFrames=0
                         }
                     } catch (error: Exception) {
+                        pipelineState="异常：${error.message}"
                         liveness?.reset(); identity?.pauseSampling()
                         Log.e("FaceLabDetection","Detection failed",error)
-                        runOnUiThread { if (!closing) { overlay.update(emptyList(),1,1); status.text="检测失败：${error.message}"; padStatus.text="活体：等待有效图像"; identityStatus.text="识别暂停" } }
+                        runOnUiThread { if (!closing && epoch==streamEpoch.get()) { overlay.update(emptyList(),1,1); status.text="检测失败：${error.message}"; padStatus.text="活体：等待有效图像"; identityStatus.text="识别暂停" } }
                     } finally {
                         val bitmaps=listOfNotNull(upright,crop,raw).distinct()
                         bitmaps.forEach { if (!it.isRecycled) it.recycle() }
                         try { image.close() } finally {
                             if(!uiPosted) finishFrameTrace()
-                            android.os.Trace.endSection()
+    
                         }
                     }
+                }
                 }
                 p.unbindAll()
                 val group=UseCaseGroup.Builder().setViewPort(viewport).addUseCase(preview).addUseCase(analysis).build()
@@ -339,21 +361,41 @@ class MainActivity : AppCompatActivity() {
         val handler=android.os.Handler(android.os.Looper.getMainLooper())
         val update=object: Runnable {
             override fun run() {
-                if(!closing && dialog.isShowing) { text.text=gateway.summary(cameraTid)+"\n背压：${framePolicy.label}\n捕获完成事件 ${captureEvents.get()} / 分析回调 ${callbackEvents.get()}\n传感器到回调帧龄：${lastSensorAgeMs?.let { String.format(Locale.US,"%.1f ms",it) } ?: "时间源不可比"}\n捕获事件与回调的差值包含等待，不等同精确丢帧数"; handler.postDelayed(this,500) }
+                if(!closing && dialog.isShowing) { text.text=systemStatusText(); handler.postDelayed(this,500) }
             }
         }
         dialog.setOnDismissListener { handler.removeCallbacks(update) }
         dialog.show(); handler.post(update)
     }
+    fun systemStatusText(): String {
+        val age=lastSensorAgeMs?.let { String.format(Locale.US,"%.1f ms",it) } ?: "时间源不可比"
+        val safety=if(framePolicy.debugOnly) "\n积压实验保护剩余 ${((baselineDeadlineMs-SystemClock.elapsedRealtime()).coerceAtLeast(0)+999)/1000} 秒" else ""
+        return gateway.summary(cameraTid)+"\n\n线程角色：main(UI) / camera-analysis-pad(分析、PAD、识别) / "+
+            (if(gateway.dual) "ai-inference(检测)" else "detector-local(检测)")+"\n任务：$pipelineState\n"+
+            frameSnapshot.summary()+"\n背压：${framePolicy.label}\n"+
+            (if(framePolicy==FramePolicy.LATEST) "CameraX替换旧帧，优先最新图像" else "CameraX FIFO深度 ${framePolicy.queueDepth}（配置值，非实时队长）")+
+            safety+"\n捕获完成事件 ${captureEvents.get()} / 分析回调 ${callbackEvents.get()}\n"+
+            "传感器到回调帧龄：$age\n帧龄包含上游等待，不是纯队列时间；捕获与回调差不是硬件丢帧数"
+    }
+    fun chooseFramePolicy(policy: FramePolicy) {
+        check(!policy.debugOnly || applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE!=0) { "积压基线仅调试版可用" }
+        check(!closing) { "界面已关闭" }
+        policyHandler.removeCallbacks(baselineExpiry)
+        framePolicy=policy
+        baselineDeadlineMs=if(policy.debugOnly) SystemClock.elapsedRealtime()+FramePolicy.BASELINE_LIMIT_MS else 0L
+        if(policy.debugOnly) policyHandler.postDelayed(baselineExpiry,FramePolicy.BASELINE_LIMIT_MS)
+        streamEpoch.incrementAndGet(); provider?.unbindAll(); bound=false
+        frameSnapshot=FrameTimings(policy=policy.key); lastSensorAgeMs=null
+        windowFrames=0; windowStart=0
+        cameraExecutor.execute { identity?.cancel(); liveness?.reset() }
+        previewView.post { startCamera() }
+    }
     private fun showFramePolicy() {
-        val choices=FramePolicy.entries
+        val debug=applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE!=0
+        val choices=FramePolicy.choices(debug)
         AlertDialog.Builder(this).setTitle("摄像头背压策略")
             .setSingleChoiceItems(choices.map { it.label }.toTypedArray(),choices.indexOf(framePolicy)) { dialog,index ->
-                framePolicy=choices[index]
-                streamEpoch.incrementAndGet(); provider?.unbindAll(); bound=false
-                windowFrames=0; windowStart=0
-                cameraExecutor.execute { identity?.cancel(); liveness?.reset() }
-                previewView.post { startCamera() }; dialog.dismiss()
+                chooseFramePolicy(choices[index]); dialog.dismiss()
             }.setNegativeButton("关闭",null).show()
     }
     private fun showSettings() {
@@ -394,6 +436,9 @@ class MainActivity : AppCompatActivity() {
             }.setNegativeButton("关闭",null).show()
     }
     override fun onStop() {
+        policyHandler.removeCallbacks(baselineExpiry)
+        if(framePolicy.debugOnly) { framePolicy=FramePolicy.LATEST; baselineDeadlineMs=0L }
+        pipelineState="界面已暂停"; frameSnapshot=FrameTimings(policy=framePolicy.key)
         streamEpoch.incrementAndGet(); provider?.unbindAll(); bound=false
         gateway.stop()
         if(!closing) cameraExecutor.execute { identity?.cancel(); liveness?.reset() }
@@ -401,6 +446,7 @@ class MainActivity : AppCompatActivity() {
     }
     override fun onDestroy() {
         closing=true
+        policyHandler.removeCallbacks(baselineExpiry)
         provider?.unbindAll()
         gateway.close()
         cameraExecutor.execute { try { identity?.close() } finally { try { liveness?.close() } finally { identity=null; liveness=null } } }

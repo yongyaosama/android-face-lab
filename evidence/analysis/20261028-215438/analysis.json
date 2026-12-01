@@ -1,0 +1,785 @@
+{
+  "session": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438",
+  "trials": 12,
+  "frames": 5078,
+  "audit": [
+    {
+      "run": "dual-t1-r1-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t1-r2-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t1-r3-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t2-r1-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t2-r2-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t2-r3-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t4-r1-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t4-r2-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "dual-t4-r3-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "single-t2-r1-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "single-t2-r2-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    },
+    {
+      "run": "single-t2-r3-a1",
+      "verified_csv_summary_and_raw": true,
+      "issues": []
+    }
+  ],
+  "aggregates": [
+    {
+      "label": "单进程2线程",
+      "mode": "single",
+      "threads": 2,
+      "trials": 3,
+      "frames": 1622,
+      "full_frames": 1542,
+      "fps_mean": 18.022222222222222,
+      "fps_sample_sd": 0.3564225540521208,
+      "all_ui_ms": {
+        "n": 1622,
+        "mean": 54.88508299075216,
+        "p50": 54.737916999999996,
+        "p95": 71.0907011
+      },
+      "full_ui_ms": {
+        "n": 1542,
+        "mean": 55.744906015564204,
+        "p50": 55.279323000000005,
+        "p95": 71.29878844999998
+      },
+      "detection_ms": {
+        "n": 1622,
+        "mean": 17.43113122811344,
+        "p50": 18.0340105,
+        "p95": 22.9520907
+      },
+      "pad_ms": {
+        "n": 1586,
+        "mean": 4.137027796343001,
+        "p50": 4.003646,
+        "p95": 5.5005075
+      },
+      "recognition_ms": {
+        "n": 1542,
+        "mean": 18.17230295849546,
+        "p50": 15.3688275,
+        "p95": 27.17714365
+      },
+      "rtt_ms": {
+        "n": 1622,
+        "mean": 22.3826004081381,
+        "p50": 22.4493755,
+        "p95": 30.960358899999992
+      },
+      "temperature_range_c": [
+        31.5,
+        35.5
+      ],
+      "memory_snapshot_total_pss_mib": {
+        "mean": 309.3601888020833,
+        "min": 242.3994140625,
+        "max": 348.0986328125
+      }
+    },
+    {
+      "label": "双进程2线程",
+      "mode": "dual",
+      "threads": 2,
+      "trials": 3,
+      "frames": 1557,
+      "full_frames": 1557,
+      "fps_mean": 17.3,
+      "fps_sample_sd": 0.8838049055708554,
+      "all_ui_ms": {
+        "n": 1557,
+        "mean": 59.159393097623635,
+        "p50": 57.382604,
+        "p95": 75.67730159999999
+      },
+      "full_ui_ms": {
+        "n": 1557,
+        "mean": 59.159393097623635,
+        "p50": 57.382604,
+        "p95": 75.67730159999999
+      },
+      "detection_ms": {
+        "n": 1557,
+        "mean": 15.863283991008348,
+        "p50": 13.36224,
+        "p95": 23.144145799999993
+      },
+      "pad_ms": {
+        "n": 1557,
+        "mean": 4.611557672447013,
+        "p50": 4.509688,
+        "p95": 5.5554274
+      },
+      "recognition_ms": {
+        "n": 1557,
+        "mean": 18.252217725112395,
+        "p50": 17.435468,
+        "p95": 26.9576876
+      },
+      "rtt_ms": {
+        "n": 1557,
+        "mean": 22.9749420687219,
+        "p50": 20.136198,
+        "p95": 35.122791799999995
+      },
+      "temperature_range_c": [
+        36.5,
+        38.1
+      ],
+      "memory_snapshot_total_pss_mib": {
+        "mean": 289.46240234375,
+        "min": 261.5732421875,
+        "max": 324.98828125
+      }
+    },
+    {
+      "label": "双进程1线程",
+      "mode": "dual",
+      "threads": 1,
+      "trials": 3,
+      "frames": 893,
+      "full_frames": 893,
+      "fps_mean": 9.922222222222222,
+      "fps_sample_sd": 0.15396007178389964,
+      "all_ui_ms": {
+        "n": 893,
+        "mean": 101.852608612542,
+        "p50": 102.998282,
+        "p95": 115.75627039999999
+      },
+      "full_ui_ms": {
+        "n": 893,
+        "mean": 101.852608612542,
+        "p50": 102.998282,
+        "p95": 115.75627039999999
+      },
+      "detection_ms": {
+        "n": 893,
+        "mean": 33.72138146360582,
+        "p50": 35.603854,
+        "p95": 38.6605622
+      },
+      "pad_ms": {
+        "n": 893,
+        "mean": 5.913977577827548,
+        "p50": 5.824531,
+        "p95": 7.035510599999999
+      },
+      "recognition_ms": {
+        "n": 893,
+        "mean": 33.56953625195968,
+        "p50": 34.757084,
+        "p95": 37.0840108
+      },
+      "rtt_ms": {
+        "n": 890,
+        "mean": 44.32116961797753,
+        "p50": 44.6994275,
+        "p95": 56.06263295
+      },
+      "temperature_range_c": [
+        38.1,
+        38.8
+      ],
+      "memory_snapshot_total_pss_mib": {
+        "mean": 284.4964192708333,
+        "min": 251.5859375,
+        "max": 329.83984375
+      }
+    },
+    {
+      "label": "双进程4线程",
+      "mode": "dual",
+      "threads": 4,
+      "trials": 3,
+      "frames": 1006,
+      "full_frames": 1006,
+      "fps_mean": 11.177777777777777,
+      "fps_sample_sd": 0.03849001794597491,
+      "all_ui_ms": {
+        "n": 1006,
+        "mean": 90.39356502683896,
+        "p50": 88.7533595,
+        "p95": 104.5094535
+      },
+      "full_ui_ms": {
+        "n": 1006,
+        "mean": 90.39356502683896,
+        "p50": 88.7533595,
+        "p95": 104.5094535
+      },
+      "detection_ms": {
+        "n": 1006,
+        "mean": 19.4264916222664,
+        "p50": 19.1993235,
+        "p95": 23.1072265
+      },
+      "pad_ms": {
+        "n": 1006,
+        "mean": 5.898279397614314,
+        "p50": 5.8165365,
+        "p95": 6.88667975
+      },
+      "recognition_ms": {
+        "n": 1006,
+        "mean": 35.118243507952286,
+        "p50": 34.9933335,
+        "p95": 37.71929675
+      },
+      "rtt_ms": {
+        "n": 1005,
+        "mean": 30.102719323383084,
+        "p50": 28.517968,
+        "p95": 40.77945879999999
+      },
+      "temperature_range_c": [
+        38.7,
+        39.3
+      ],
+      "memory_snapshot_total_pss_mib": {
+        "mean": 304.87451171875,
+        "min": 262.880859375,
+        "max": 343.4501953125
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run": "dual-t1-r1-a1",
+      "mode": "dual",
+      "threads": 1,
+      "started": "2026-10-28T22:00:46.790408+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 295,
+      "full_frames": 295,
+      "fps": 9.833333333333334,
+      "all_ui_ms": {
+        "n": 295,
+        "mean": 102.50830946101695,
+        "p50": 103.259687,
+        "p95": 116.677734
+      },
+      "full_ui_ms": {
+        "n": 295,
+        "mean": 102.50830946101695,
+        "p50": 103.259687,
+        "p95": 116.677734
+      },
+      "battery_temp_before": 38.1,
+      "battery_temp_after": 38.8,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 251.5859375,
+          "ai_pss_mib": 64.9619140625
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 261.828125,
+          "ai_pss_mib": 64.9501953125
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 294,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t1-r1-a1"
+    },
+    {
+      "run": "dual-t1-r2-a1",
+      "mode": "dual",
+      "threads": 1,
+      "started": "2026-10-28T22:01:29.481019+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 303,
+      "full_frames": 303,
+      "fps": 10.1,
+      "all_ui_ms": {
+        "n": 303,
+        "mean": 100.16470053795379,
+        "p50": 102.324792,
+        "p95": 114.4468797
+      },
+      "full_ui_ms": {
+        "n": 303,
+        "mean": 100.16470053795379,
+        "p50": 102.324792,
+        "p95": 114.4468797
+      },
+      "battery_temp_before": 38.7,
+      "battery_temp_after": 38.5,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 329.78515625,
+          "ai_pss_mib": 65.5439453125
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 273.48046875,
+          "ai_pss_mib": 66.0517578125
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 302,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t1-r2-a1"
+    },
+    {
+      "run": "dual-t1-r3-a1",
+      "mode": "dual",
+      "threads": 1,
+      "started": "2026-10-28T22:02:12.058369+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 295,
+      "full_frames": 295,
+      "fps": 9.833333333333334,
+      "all_ui_ms": {
+        "n": 295,
+        "mean": 102.93058961694915,
+        "p50": 103.366093,
+        "p95": 115.4496879
+      },
+      "full_ui_ms": {
+        "n": 295,
+        "mean": 102.93058961694915,
+        "p50": 103.366093,
+        "p95": 115.4496879
+      },
+      "battery_temp_before": 38.5,
+      "battery_temp_after": 38.6,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 329.83984375,
+          "ai_pss_mib": 65.5791015625
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 260.458984375,
+          "ai_pss_mib": 64.6484375
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 294,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t1-r3-a1"
+    },
+    {
+      "run": "dual-t2-r1-a1",
+      "mode": "dual",
+      "threads": 2,
+      "started": "2026-10-28T21:58:19.308538+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 513,
+      "full_frames": 513,
+      "fps": 17.1,
+      "all_ui_ms": {
+        "n": 513,
+        "mean": 59.71386819298245,
+        "p50": 57.505781,
+        "p95": 79.2126148
+      },
+      "full_ui_ms": {
+        "n": 513,
+        "mean": 59.71386819298245,
+        "p50": 57.505781,
+        "p95": 79.2126148
+      },
+      "battery_temp_before": 36.5,
+      "battery_temp_after": 36.9,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 294.3720703125,
+          "ai_pss_mib": 66.9052734375
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 294.2001953125,
+          "ai_pss_mib": 60.9677734375
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 513,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t2-r1-a1"
+    },
+    {
+      "run": "dual-t2-r2-a1",
+      "mode": "dual",
+      "threads": 2,
+      "started": "2026-10-28T21:59:01.772468+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 496,
+      "full_frames": 496,
+      "fps": 16.533333333333335,
+      "all_ui_ms": {
+        "n": 496,
+        "mean": 61.821668536290325,
+        "p50": 61.1855985,
+        "p95": 75.5237885
+      },
+      "full_ui_ms": {
+        "n": 496,
+        "mean": 61.821668536290325,
+        "p50": 61.1855985,
+        "p95": 75.5237885
+      },
+      "battery_temp_before": 37.3,
+      "battery_temp_after": 37.3,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 278.1259765625,
+          "ai_pss_mib": 67.1630859375
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 283.5146484375,
+          "ai_pss_mib": 61.5927734375
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 496,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t2-r2-a1"
+    },
+    {
+      "run": "dual-t2-r3-a1",
+      "mode": "dual",
+      "threads": 2,
+      "started": "2026-10-28T21:59:44.310860+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 548,
+      "full_frames": 548,
+      "fps": 18.266666666666666,
+      "all_ui_ms": {
+        "n": 548,
+        "mean": 56.23068079562044,
+        "p50": 53.668255,
+        "p95": 68.85130734999998
+      },
+      "full_ui_ms": {
+        "n": 548,
+        "mean": 56.23068079562044,
+        "p50": 53.668255,
+        "p95": 68.85130734999998
+      },
+      "battery_temp_before": 37.3,
+      "battery_temp_after": 38.1,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 261.5732421875,
+          "ai_pss_mib": 65.9443359375
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 324.98828125,
+          "ai_pss_mib": 61.4814453125
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 548,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t2-r3-a1"
+    },
+    {
+      "run": "dual-t4-r1-a1",
+      "mode": "dual",
+      "threads": 4,
+      "started": "2026-10-28T22:03:23.119685+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 336,
+      "full_frames": 336,
+      "fps": 11.2,
+      "all_ui_ms": {
+        "n": 336,
+        "mean": 90.26871151190477,
+        "p50": 88.74838550000001,
+        "p95": 104.536862
+      },
+      "full_ui_ms": {
+        "n": 336,
+        "mean": 90.26871151190477,
+        "p50": 88.74838550000001,
+        "p95": 104.536862
+      },
+      "battery_temp_before": 38.7,
+      "battery_temp_after": 39.0,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 262.880859375,
+          "ai_pss_mib": 61.66015625
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 291.9404296875,
+          "ai_pss_mib": 61.580078125
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 336,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t4-r1-a1"
+    },
+    {
+      "run": "dual-t4-r2-a1",
+      "mode": "dual",
+      "threads": 4,
+      "started": "2026-10-28T22:04:05.747662+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 334,
+      "full_frames": 334,
+      "fps": 11.133333333333333,
+      "all_ui_ms": {
+        "n": 334,
+        "mean": 90.69241060179641,
+        "p50": 88.9238015,
+        "p95": 104.63274489999999
+      },
+      "full_ui_ms": {
+        "n": 334,
+        "mean": 90.69241060179641,
+        "p50": 88.9238015,
+        "p95": 104.63274489999999
+      },
+      "battery_temp_before": 39.0,
+      "battery_temp_after": 39.0,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 339.6357421875,
+          "ai_pss_mib": 61.904296875
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 296.9267578125,
+          "ai_pss_mib": 65.9482421875
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 334,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t4-r2-a1"
+    },
+    {
+      "run": "dual-t4-r3-a1",
+      "mode": "dual",
+      "threads": 4,
+      "started": "2026-10-28T22:04:48.323896+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 336,
+      "full_frames": 336,
+      "fps": 11.2,
+      "all_ui_ms": {
+        "n": 336,
+        "mean": 90.22135180952381,
+        "p50": 88.7316405,
+        "p95": 104.18773425
+      },
+      "full_ui_ms": {
+        "n": 336,
+        "mean": 90.22135180952381,
+        "p50": 88.7316405,
+        "p95": 104.18773425
+      },
+      "battery_temp_before": 39.0,
+      "battery_temp_after": 39.3,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 343.4501953125,
+          "ai_pss_mib": 64.9482421875
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 294.4130859375,
+          "ai_pss_mib": 65.3701171875
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 335,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\dual-t4-r3-a1"
+    },
+    {
+      "run": "single-t2-r1-a1",
+      "mode": "single",
+      "threads": 2,
+      "started": "2026-10-28T21:55:13.070311+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 550,
+      "full_frames": 470,
+      "fps": 18.333333333333332,
+      "all_ui_ms": {
+        "n": 550,
+        "mean": 52.211736823636365,
+        "p50": 51.117031499999996,
+        "p95": 69.84595595
+      },
+      "full_ui_ms": {
+        "n": 470,
+        "mean": 54.577650463829784,
+        "p50": 54.142057,
+        "p95": 70.21172429999999
+      },
+      "battery_temp_before": 31.5,
+      "battery_temp_after": 32.7,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 346.6640625,
+          "ai_pss_mib": 48.2431640625
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 317.2314453125,
+          "ai_pss_mib": 50.775390625
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 550,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\single-t2-r1-a1"
+    },
+    {
+      "run": "single-t2-r2-a1",
+      "mode": "single",
+      "threads": 2,
+      "started": "2026-10-28T21:55:55.479980+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 543,
+      "full_frames": 543,
+      "fps": 18.1,
+      "all_ui_ms": {
+        "n": 543,
+        "mean": 55.250993412523016,
+        "p50": 55.233073,
+        "p95": 68.42184909999999
+      },
+      "full_ui_ms": {
+        "n": 543,
+        "mean": 55.250993412523016,
+        "p50": 55.233073,
+        "p95": 68.42184909999999
+      },
+      "battery_temp_before": 34.0,
+      "battery_temp_after": 34.0,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 326.1650390625,
+          "ai_pss_mib": 50.77734375
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 348.0986328125,
+          "ai_pss_mib": 50.486328125
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 543,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\single-t2-r2-a1"
+    },
+    {
+      "run": "single-t2-r3-a1",
+      "mode": "single",
+      "threads": 2,
+      "started": "2026-10-28T21:56:37.970124+08:00",
+      "device": "V2408A",
+      "android": "16",
+      "frames": 529,
+      "full_frames": 529,
+      "fps": 17.633333333333333,
+      "all_ui_ms": {
+        "n": 529,
+        "mean": 57.28896017958412,
+        "p50": 55.782657,
+        "p95": 75.5373748
+      },
+      "full_ui_ms": {
+        "n": 529,
+        "mean": 57.28896017958412,
+        "p50": 55.782657,
+        "p95": 75.5373748
+      },
+      "battery_temp_before": 34.9,
+      "battery_temp_after": 35.5,
+      "memory_snapshots": [
+        {
+          "stage": "before",
+          "total_pss_mib": 242.3994140625,
+          "ai_pss_mib": 50.814453125
+        },
+        {
+          "stage": "after",
+          "total_pss_mib": 275.6025390625,
+          "ai_pss_mib": 50.802734375
+        }
+      ],
+      "tool_valid": true,
+      "audit_issues": [],
+      "ipc_n": 529,
+      "source": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438\\single-t2-r3-a1"
+    }
+  ],
+  "mismatches": [],
+  "method": "Per-config latency quantiles recomputed from pooled frames. FPS mean over equally long 30-second runs. Full-only subgroup is secondary. PSS sums all recorded package processes, including :ai if present in single mode."
+}

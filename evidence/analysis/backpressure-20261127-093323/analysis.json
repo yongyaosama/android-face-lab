@@ -1,0 +1,574 @@
+{
+  "source": "E:\\androidproject\\project\\evidence\\backpressure\\20261127-093323",
+  "trials": 9,
+  "frames": 2746,
+  "audit_errors": [],
+  "groups": [
+    {
+      "policy": "latest",
+      "label": "只取最新帧",
+      "trials": 3,
+      "frames": 1146,
+      "full_frames": 1146,
+      "fps_trial_mean": 12.733333333333334,
+      "fps_trial_range": [
+        11.0,
+        13.866666666666667
+      ],
+      "battery_c_range": [
+        36.9,
+        38.3
+      ],
+      "sensor_age_ms": {
+        "n": 1146,
+        "mean": 127.17654796509599,
+        "p50": 128.51501100000002,
+        "p95": 142.37716675000001,
+        "min": 100.245099,
+        "max": 149.696796
+      },
+      "full_sensor_age_ms": {
+        "n": 1146,
+        "mean": 127.17654796509599,
+        "p50": 128.51501100000002,
+        "p95": 142.37716675000001,
+        "min": 100.245099,
+        "max": 149.696796
+      },
+      "sensor_to_ui_ms": {
+        "n": 1146,
+        "mean": 207.02537465445025,
+        "p50": 204.910901,
+        "p95": 235.59475225,
+        "min": 161.064074,
+        "max": 246.864093
+      },
+      "full_sensor_to_ui_ms": {
+        "n": 1146,
+        "mean": 207.02537465445025,
+        "p50": 204.910901,
+        "p95": 235.59475225,
+        "min": 161.064074,
+        "max": 246.864093
+      },
+      "callback_to_ui_ms": {
+        "n": 1146,
+        "mean": 79.84882668935428,
+        "p50": 80.341224,
+        "p95": 98.79675725,
+        "min": 50.793177,
+        "max": 115.985989
+      },
+      "full_callback_to_ui_ms": {
+        "n": 1146,
+        "mean": 79.84882668935428,
+        "p50": 80.341224,
+        "p95": 98.79675725,
+        "min": 50.793177,
+        "max": 115.985989
+      },
+      "detection_ms": {
+        "n": 1146,
+        "mean": 20.254022668411867,
+        "p50": 21.2192965,
+        "p95": 26.9083985,
+        "min": 12.473021,
+        "max": 31.32125
+      },
+      "full_detection_ms": {
+        "n": 1146,
+        "mean": 20.254022668411867,
+        "p50": 21.2192965,
+        "p95": 26.9083985,
+        "min": 12.473021,
+        "max": 31.32125
+      },
+      "pad_ms": {
+        "n": 1146,
+        "mean": 4.877231161431064,
+        "p50": 4.7026045,
+        "p95": 6.06785175,
+        "min": 2.954948,
+        "max": 8.305833
+      },
+      "full_pad_ms": {
+        "n": 1146,
+        "mean": 4.877231161431064,
+        "p50": 4.7026045,
+        "p95": 6.06785175,
+        "min": 2.954948,
+        "max": 8.305833
+      },
+      "recognition_ms": {
+        "n": 1146,
+        "mean": 29.213845758289708,
+        "p50": 29.9084895,
+        "p95": 34.61664075,
+        "min": 17.216407,
+        "max": 36.780313
+      },
+      "full_recognition_ms": {
+        "n": 1146,
+        "mean": 29.213845758289708,
+        "p50": 29.9084895,
+        "p95": 34.61664075,
+        "min": 17.216407,
+        "max": 36.780313
+      }
+    },
+    {
+      "policy": "block1",
+      "label": "阻塞队列1",
+      "trials": 3,
+      "frames": 391,
+      "full_frames": 366,
+      "fps_trial_mean": 4.344444444444444,
+      "fps_trial_range": [
+        4.3,
+        4.4
+      ],
+      "battery_c_range": [
+        35.0,
+        36.4
+      ],
+      "sensor_age_ms": {
+        "n": 391,
+        "mean": 1954.9563370997441,
+        "p50": 1982.566037,
+        "p95": 2087.9457945,
+        "min": 1714.864371,
+        "max": 2150.181711
+      },
+      "full_sensor_age_ms": {
+        "n": 366,
+        "mean": 1960.5318323551912,
+        "p50": 1983.576211,
+        "p95": 2089.758842,
+        "min": 1716.883228,
+        "max": 2150.181711
+      },
+      "sensor_to_ui_ms": {
+        "n": 391,
+        "mean": 2020.7273975242967,
+        "p50": 2045.685512,
+        "p95": 2169.842102,
+        "min": 1762.365204,
+        "max": 2220.669992
+      },
+      "full_sensor_to_ui_ms": {
+        "n": 366,
+        "mean": 2027.3457792759561,
+        "p50": 2046.2581565,
+        "p95": 2175.8723387500004,
+        "min": 1773.278853,
+        "max": 2220.669992
+      },
+      "callback_to_ui_ms": {
+        "n": 391,
+        "mean": 65.77106042455243,
+        "p50": 64.406667,
+        "p95": 87.899427,
+        "min": 33.425261,
+        "max": 116.517396
+      },
+      "full_callback_to_ui_ms": {
+        "n": 366,
+        "mean": 66.81394692076503,
+        "p50": 64.8408335,
+        "p95": 88.37957,
+        "min": 47.071094,
+        "max": 116.517396
+      },
+      "detection_ms": {
+        "n": 391,
+        "mean": 16.939722547314577,
+        "p50": 17.074844,
+        "p95": 24.278516000000003,
+        "min": 11.099114,
+        "max": 31.420938
+      },
+      "full_detection_ms": {
+        "n": 366,
+        "mean": 16.91930642076503,
+        "p50": 17.0765885,
+        "p95": 24.295235,
+        "min": 11.099114,
+        "max": 31.420938
+      },
+      "pad_ms": {
+        "n": 382,
+        "mean": 4.449541089005235,
+        "p50": 4.2779425,
+        "p95": 5.4093672,
+        "min": 2.700938,
+        "max": 7.530105
+      },
+      "full_pad_ms": {
+        "n": 366,
+        "mean": 4.432682303278688,
+        "p50": 4.2696095,
+        "p95": 5.3891275,
+        "min": 2.700938,
+        "max": 7.530105
+      },
+      "recognition_ms": {
+        "n": 366,
+        "mean": 17.35956139617486,
+        "p50": 15.6008075,
+        "p95": 26.483515500000003,
+        "min": 14.953698,
+        "max": 35.457656
+      },
+      "full_recognition_ms": {
+        "n": 366,
+        "mean": 17.35956139617486,
+        "p50": 15.6008075,
+        "p95": 26.483515500000003,
+        "min": 14.953698,
+        "max": 35.457656
+      }
+    },
+    {
+      "policy": "block4",
+      "label": "阻塞队列4",
+      "trials": 3,
+      "frames": 1209,
+      "full_frames": 1209,
+      "fps_trial_mean": 13.433333333333332,
+      "fps_trial_range": [
+        11.7,
+        14.466666666666667
+      ],
+      "battery_c_range": [
+        36.5,
+        38.4
+      ],
+      "sensor_age_ms": {
+        "n": 1209,
+        "mean": 773.2934680669974,
+        "p50": 748.191478,
+        "p95": 934.274096,
+        "min": 568.58242,
+        "max": 984.383657
+      },
+      "full_sensor_age_ms": {
+        "n": 1209,
+        "mean": 773.2934680669974,
+        "p50": 748.191478,
+        "p95": 934.274096,
+        "min": 568.58242,
+        "max": 984.383657
+      },
+      "sensor_to_ui_ms": {
+        "n": 1209,
+        "mean": 849.1534810421836,
+        "p50": 823.012386,
+        "p95": 1023.1080726,
+        "min": 624.741796,
+        "max": 1080.97949
+      },
+      "full_sensor_to_ui_ms": {
+        "n": 1209,
+        "mean": 849.1534810421836,
+        "p50": 823.012386,
+        "p95": 1023.1080726,
+        "min": 624.741796,
+        "max": 1080.97949
+      },
+      "callback_to_ui_ms": {
+        "n": 1209,
+        "mean": 75.8600129751861,
+        "p50": 74.717604,
+        "p95": 93.9623754,
+        "min": 51.709271,
+        "max": 110.939062
+      },
+      "full_callback_to_ui_ms": {
+        "n": 1209,
+        "mean": 75.8600129751861,
+        "p50": 74.717604,
+        "p95": 93.9623754,
+        "min": 51.709271,
+        "max": 110.939062
+      },
+      "detection_ms": {
+        "n": 1209,
+        "mean": 18.59536300661704,
+        "p50": 18.690729,
+        "p95": 25.522531599999997,
+        "min": 12.629323,
+        "max": 33.330468
+      },
+      "full_detection_ms": {
+        "n": 1209,
+        "mean": 18.59536300661704,
+        "p50": 18.690729,
+        "p95": 25.522531599999997,
+        "min": 12.629323,
+        "max": 33.330468
+      },
+      "pad_ms": {
+        "n": 1209,
+        "mean": 4.829942152191894,
+        "p50": 4.645,
+        "p95": 6.0694168,
+        "min": 3.004584,
+        "max": 7.774688
+      },
+      "full_pad_ms": {
+        "n": 1209,
+        "mean": 4.829942152191894,
+        "p50": 4.645,
+        "p95": 6.0694168,
+        "min": 3.004584,
+        "max": 7.774688
+      },
+      "recognition_ms": {
+        "n": 1209,
+        "mean": 28.81623843010753,
+        "p50": 29.632656,
+        "p95": 34.96948939999999,
+        "min": 17.238906,
+        "max": 39.872916
+      },
+      "full_recognition_ms": {
+        "n": 1209,
+        "mean": 28.81623843010753,
+        "p50": 29.632656,
+        "p95": 34.96948939999999,
+        "min": 17.238906,
+        "max": 39.872916
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run": "block1-r1-a1",
+      "policy": "block1",
+      "started": "2026-11-27T09:40:41.604206+08:00",
+      "frames": 130,
+      "full_frames": 130,
+      "fps": 4.333333333333333,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        35.0,
+        36.4
+      ],
+      "total_pss_mib_snapshots": [
+        274.646484375,
+        317.1171875
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "block1-r2-a1",
+      "policy": "block1",
+      "started": "2026-11-27T09:41:24.589112+08:00",
+      "frames": 132,
+      "full_frames": 107,
+      "fps": 4.4,
+      "full_pipeline_ratio": 0.8106060606060606,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        36.4,
+        36.4
+      ],
+      "total_pss_mib_snapshots": [
+        235.8740234375,
+        305.7431640625
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "block1-r3-a1",
+      "policy": "block1",
+      "started": "2026-11-27T09:42:07.918752+08:00",
+      "frames": 129,
+      "full_frames": 129,
+      "fps": 4.3,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        36.4,
+        36.2
+      ],
+      "total_pss_mib_snapshots": [
+        236.3095703125,
+        325.154296875
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "block4-r1-a1",
+      "policy": "block4",
+      "started": "2026-11-27T09:43:57.536267+08:00",
+      "frames": 434,
+      "full_frames": 434,
+      "fps": 14.466666666666667,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 0.9976958525345622,
+      "battery_c": [
+        36.5,
+        37.6
+      ],
+      "total_pss_mib_snapshots": [
+        255.08203125,
+        343.4208984375
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "block4-r2-a1",
+      "policy": "block4",
+      "started": "2026-11-27T09:44:40.644958+08:00",
+      "frames": 424,
+      "full_frames": 424,
+      "fps": 14.133333333333333,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        37.8,
+        38.0
+      ],
+      "total_pss_mib_snapshots": [
+        253.2744140625,
+        329.65234375
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "block4-r3-a1",
+      "policy": "block4",
+      "started": "2026-11-27T09:45:23.980610+08:00",
+      "frames": 351,
+      "full_frames": 351,
+      "fps": 11.7,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        38.1,
+        38.4
+      ],
+      "total_pss_mib_snapshots": [
+        247.6328125,
+        258.1435546875
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "latest-r1-a1",
+      "policy": "latest",
+      "started": "2026-11-27T09:33:58.848143+08:00",
+      "frames": 416,
+      "full_frames": 416,
+      "fps": 13.866666666666667,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 0.9975961538461539,
+      "battery_c": [
+        36.9,
+        37.5
+      ],
+      "total_pss_mib_snapshots": [
+        249.24609375,
+        247.5390625
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "latest-r2-a1",
+      "policy": "latest",
+      "started": "2026-11-27T09:34:42.271781+08:00",
+      "frames": 400,
+      "full_frames": 400,
+      "fps": 13.333333333333334,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        37.5,
+        38.2
+      ],
+      "total_pss_mib_snapshots": [
+        245.7998046875,
+        312.5888671875
+      ],
+      "audit_issues": []
+    },
+    {
+      "run": "latest-r3-a1",
+      "policy": "latest",
+      "started": "2026-11-27T09:35:25.385916+08:00",
+      "frames": 330,
+      "full_frames": 330,
+      "fps": 11.0,
+      "full_pipeline_ratio": 1.0,
+      "ipc_coverage": 1.0,
+      "battery_c": [
+        38.2,
+        38.3
+      ],
+      "total_pss_mib_snapshots": [
+        261.7060546875,
+        232.0771484375
+      ],
+      "audit_issues": []
+    }
+  ],
+  "source_sha256": {
+    "block1-r1-a1\\frames.csv": "6d57983a354eda4f1a41f73448cad745ec1de9289b2aecf79ea52fc4b740b7b0",
+    "block1-r1-a1\\ipc.csv": "355f87b349a9d1d8ad7117964de72461030bb4839f34653dbdd2aadcdbe1560c",
+    "block1-r1-a1\\memory.csv": "98bda1b83189486d14dab355bbae0a0a22c428a9ec18ceacf3de4a779312ff9c",
+    "block1-r1-a1\\metadata.json": "63fcbd0555f53c5177ceb203a0cddbb4a4eed1cc1ad4d585feb4536e660b309e",
+    "block1-r1-a1\\raw.log": "993359b5a16f72b22def502575b8f42a96c43e7865c868c9c5ce7a17135bef3e",
+    "block1-r1-a1\\summary.json": "07311f6efa9682305621ac94baaebe8324cf1e22966f5cd47a07f564bc2f1040",
+    "block1-r2-a1\\frames.csv": "5a691e4f0c3c60017388cba0f1bd497aa87160d6fcf4abdd29454bd806cb5669",
+    "block1-r2-a1\\ipc.csv": "89edf60dc313b9ddb7cee7ee14f915196d54597d8300a54b246910d2a95f7818",
+    "block1-r2-a1\\memory.csv": "cd369ffc779551b307b450f0bd65385dd1bc6732189d604428c8887dac7af8f1",
+    "block1-r2-a1\\metadata.json": "1c1a466a7ee67397a1044a66a1e9a046df73ce66628d392ebe3f53e748a66d7c",
+    "block1-r2-a1\\raw.log": "65f9d72e7393b1285f4d26dbd609c0ad5e3161c62431da495cdb737be3d18fa4",
+    "block1-r2-a1\\summary.json": "f96c66e231387f3887b09dd4f8b6c187f8229ad8bff9a4fe108008611de2f2cb",
+    "block1-r3-a1\\frames.csv": "428bfe19a21091284d412c6b2053a6c652d0e3dd1174d08585e2568d5802a63f",
+    "block1-r3-a1\\ipc.csv": "75847c958c7d3b7d501facdd432d7852a21043f63d7c19e92ceb13a76442af7e",
+    "block1-r3-a1\\memory.csv": "0bf34be061100eb07caf0ec66a849645b6a71a70437ee46f7735b056e7be1a3e",
+    "block1-r3-a1\\metadata.json": "b7a4979b88116b4d506d69086e191debc2dd250678ce1993109d9e69a95a585f",
+    "block1-r3-a1\\raw.log": "7d43a81c32f0b711554aa61a0610e81ea7d2fa857220375479142c442c8b7120",
+    "block1-r3-a1\\summary.json": "f99ef47d48dadce4f119947ee612eb2af726092d449556952daef2369357dc6d",
+    "block4-r1-a1\\frames.csv": "833d92765ab94ca1efc760698fe6db90fc723600df879875662a008cfe09c211",
+    "block4-r1-a1\\ipc.csv": "e9b9a156d1875c63df9c89600c1df20ac8ba9bc78867bbebea30abea38d90055",
+    "block4-r1-a1\\memory.csv": "a765406de27ef1251f43f937616e1334703c8e2b31b8dc3a71cfceaf738aa459",
+    "block4-r1-a1\\metadata.json": "e0cd3b7d23fda0c0368871c0057a259810052cb52c48b9e3f2bffe0c1d40df9d",
+    "block4-r1-a1\\raw.log": "a66f6353717584df4246c3af00e6ffb47f6576384fbfc85d5e16b4037712e91d",
+    "block4-r1-a1\\summary.json": "178591edf306a9e7431fbca9398570b9052ac07cbb9f0c9f78828253ec98c3f6",
+    "block4-r2-a1\\frames.csv": "769fbbe145fd283a7beb9be5daa32a002098036fa82aedec85495061ccc0035c",
+    "block4-r2-a1\\ipc.csv": "427f7c7743071719270215f5e6ad8d0a6b5a583d2cdf31b5363f20b2e7eedd75",
+    "block4-r2-a1\\memory.csv": "2c83e92f537c7896233c1f34f11f2b84a22cb4b7ceab49223c5444ce645c2f63",
+    "block4-r2-a1\\metadata.json": "7422aaaf2de41ad6e3169fac1eaf6720d2e7c5f32a43dcfef6bc5a240e51dfc9",
+    "block4-r2-a1\\raw.log": "4467f2e9fb322727eee8a922a371eca35b5c9196c3469c93eb49eace1f21cce9",
+    "block4-r2-a1\\summary.json": "338387e5793ec5bc9c29217c70389cb2559c2db6e5173750f2f9826160051eef",
+    "block4-r3-a1\\frames.csv": "f14c5a53b62797d737978d840bb2e96b97c8a180fed2959bc565336b4d365884",
+    "block4-r3-a1\\ipc.csv": "9a09016014aa21c2b74d1b990ca03869df751c17cd298407fc18660a142160f1",
+    "block4-r3-a1\\memory.csv": "db6985c6c6cd87b7b0750adc300aa183152394828c4058c63a89758633c5ef4f",
+    "block4-r3-a1\\metadata.json": "656d055038ef941807155b4e744db2e6d8ec1734a10a5f80a83bdde2d61ce7b4",
+    "block4-r3-a1\\raw.log": "46cee90d514bd09d5138f0404786b7821dcefc696692fc18a163ab0455c6b3dc",
+    "block4-r3-a1\\summary.json": "91f3ed3ba1101ee9f68180ee03ca55b70d82017fde8cd1a7cb6c8708a0a718ad",
+    "latest-r1-a1\\frames.csv": "4a260da318c9e3bfe7ed8ad30798553532bd6ebdf792c6d153c039d44be83dd6",
+    "latest-r1-a1\\ipc.csv": "62c4cb34888c6df253aba90050355f714ee4d994d9a26c0a126d50d35b8317c1",
+    "latest-r1-a1\\memory.csv": "20b3fde9a5b6cf67777b4d53c3be25e0383ec638c7b4c979fb5e54a5ec3444ec",
+    "latest-r1-a1\\metadata.json": "0e26af2dec8cbd57dfe5140e5cef8414826ffa23e842feedf7bca473008abe9e",
+    "latest-r1-a1\\raw.log": "3b6e61970cfdeb91c7be33b32beed3fc2c3d2b9a54aacba2e8da2bd4e43de862",
+    "latest-r1-a1\\summary.json": "6e7e3296d500fe375e435d470e4b3ee1344ba7ac38b7ff16a555deee7de21c0d",
+    "latest-r2-a1\\frames.csv": "789d9dfde1a88708554105b33c76e8eae21c3d67a10a724a891d72436f1d85b9",
+    "latest-r2-a1\\ipc.csv": "88adbc5c1f9060dac25836a8f4d06ad441991430e3d5f94df4c08c17d7cca960",
+    "latest-r2-a1\\memory.csv": "e158ccc844af38720d1c7e56ffba05911eedd3ba4b68608621f4f5336be6d3ee",
+    "latest-r2-a1\\metadata.json": "9778c8fba8df97f9de5f9814f0f025ecba40adc899d7a0a29845193c2afac66c",
+    "latest-r2-a1\\raw.log": "3efbb0f93c61648344599ac68bcbf3347bb14ef75cb67d8948c9d4cc9aff9a20",
+    "latest-r2-a1\\summary.json": "e78d951a4957c8f4b11f47207da8bc7abd313d2f6414e662fd41c48c591690ed",
+    "latest-r3-a1\\frames.csv": "51d9fe454ae192bc07b43ccbc06d94ac6ddadda319ab63baed6d6f3db0c3c438",
+    "latest-r3-a1\\ipc.csv": "68706fb7876ad5886533557180c85c623f422d52dd186549b997e90f4ed8dff3",
+    "latest-r3-a1\\memory.csv": "6bb47994956f88ceb5ef85eb51be6051bfe9f9f7d6bd7fd078c7214ec6f84600",
+    "latest-r3-a1\\metadata.json": "cff0cba29f41e20db74ef20f0066e35a87c018dfd7076f68eed9a80ea2f6d878",
+    "latest-r3-a1\\raw.log": "5672e8ef645cb6b54ef00d5ea0e1076f08b005186b5a752b249a9585bb45c213",
+    "latest-r3-a1\\summary.json": "080ed7885cb9b0bca4d8c0e7aeb782d5ae2532ff9f0a0368149f45d88ee0edb1"
+  },
+  "analysis_unit": "30-second trial; pooled frame quantiles are descriptive only"
+}

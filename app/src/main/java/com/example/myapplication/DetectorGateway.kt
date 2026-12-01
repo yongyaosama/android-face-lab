@@ -168,7 +168,7 @@ class DetectorGateway(context: Context,private val notice: (String)->Unit) : Aut
             lastTransportMs=if(remoteMode) ((reply.getLong("receivedNs")-sentNs)+(receivedNs-reply.getLong("replyNs")))/1e6 else 0.0
             lastRequestId=id
             completed.incrementAndGet()
-            Log.i("FaceLabIPC","id=$id mode=${if(remoteMode) "dual" else "single"} client_pid=${Process.myPid()} ai_pid=$modelPid ai_tid=$aiTid sent_ns=$sentNs service_received_ns=${reply.getLong("receivedNs")} started_ns=${reply.getLong("startedNs")} finished_ns=${reply.getLong("finishedNs")} client_received_ns=$receivedNs bytes=${jpeg.size} threads=$threads")
+            Log.i("FaceLabIPC","id=$id mode=${if(remoteMode) "dual" else "single"} client_pid=${Process.myPid()} ai_pid=$modelPid ai_tid=$aiTid sent_ns=$sentNs service_received_ns=${reply.getLong("receivedNs")} started_ns=${reply.getLong("startedNs")} finished_ns=${reply.getLong("finishedNs")} client_received_ns=$receivedNs reply_ns=${reply.getLong("replyNs")} bytes=${jpeg.size} threads=$threads")
             return AiProtocol.getDetection(reply)
         } finally {
             pending.remove(id); permits.release()

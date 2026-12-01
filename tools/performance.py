@@ -176,6 +176,10 @@ def capture(device,out,seconds=30,mode=None,threads=None,smoke=False,policy=None
     out.mkdir(parents=True,exist_ok=False)
     metadata={'started_local':datetime.now().astimezone().isoformat(),'serial':device.serial,'expected_mode':mode,'expected_threads':threads,'seconds':seconds,'scene':'uncontrolled' if smoke else 'single_registered_live_user_instructed_not_independently_verified'}
     metadata['expected_policy']=policy
+    package_path=device.run('shell','pm','path','--user','0',PACKAGE).strip().splitlines()[0].removeprefix('package:')
+    metadata['installed_apk_sha256']=device.run('shell','sha256sum',package_path).split()[0]
+    workspace_apk=ROOT/'app/build/outputs/apk/debug/app-debug.apk'
+    metadata['workspace_apk_sha256']=hashlib.sha256(workspace_apk.read_bytes()).hexdigest() if workspace_apk.exists() else None
     metadata['app_log_settings']=device.log_settings
     metadata['model']=device.run('shell','getprop','ro.product.model').strip()
     metadata['android']=device.run('shell','getprop','ro.build.version.release').strip()

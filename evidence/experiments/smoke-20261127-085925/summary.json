@@ -1,0 +1,92 @@
+{
+  "sample_count": 102,
+  "duration_seconds": 5,
+  "effective_ui_updates_fps": 20.4,
+  "observed_policies": [
+    "latest"
+  ],
+  "sensor_age_ms": {
+    "n": 102,
+    "mean": 123.07620694117647,
+    "p50": 122.4093215,
+    "p95": 140.0161518,
+    "min": 103.395128,
+    "max": 143.888357
+  },
+  "observed_modes": [
+    "dual"
+  ],
+  "observed_threads": [
+    2
+  ],
+  "full_pipeline_ratio": 1.0,
+  "ipc_log_coverage": 0.9901960784313726,
+  "callback_to_ui_ms": {
+    "n": 102,
+    "mean": 49.96037114705883,
+    "p50": 49.2928125,
+    "p95": 65.07063564999994,
+    "min": 36.516927,
+    "max": 75.457499
+  },
+  "processing_ms": {
+    "n": 102,
+    "mean": 47.344445450980395,
+    "p50": 47.6040625,
+    "p95": 57.04570619999999,
+    "min": 35.542708,
+    "max": 62.044167
+  },
+  "ui_wait_apply_ms": {
+    "n": 102,
+    "mean": 2.615925696078431,
+    "p50": 1.0740365,
+    "p95": 8.633497649999999,
+    "min": 0.795886,
+    "max": 17.24375
+  },
+  "detection_ms": {
+    "n": 102,
+    "mean": 9.742374921568627,
+    "p50": 9.4003385,
+    "p95": 12.538728699999998,
+    "min": 8.872031,
+    "max": 14.882031
+  },
+  "pad_ms": {
+    "n": 102,
+    "mean": 3.314079892156863,
+    "p50": 3.123672,
+    "p95": 4.066921399999999,
+    "min": 2.203073,
+    "max": 6.3825
+  },
+  "recognition_feature_ms": {
+    "n": 102,
+    "mean": 18.68545899019608,
+    "p50": 19.823749999999997,
+    "p95": 22.75870575,
+    "min": 12.051093,
+    "max": 23.681718
+  },
+  "request_rtt_ms": {
+    "n": 101,
+    "mean": 16.476003485148514,
+    "p50": 15.031094,
+    "p95": 24.024583,
+    "min": 12.820312,
+    "max": 29.41375
+  },
+  "service_queue_ms": {
+    "n": 101,
+    "mean": 0.20065903960396042,
+    "p50": 0.185469,
+    "p95": 0.26875,
+    "min": 0.1075,
+    "max": 1.928437
+  },
+  "quality_issues": [],
+  "valid_for_controlled_comparison": false,
+  "purpose": "uncontrolled_tool_smoke",
+  "limits": "Callback-to-UI is not sensor-to-display latency. UI assignment is not physical screen presentation. Recognition timing includes preprocessing. Skipped stages are excluded, never filled with zero."
+}
