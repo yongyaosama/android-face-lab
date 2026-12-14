@@ -1,0 +1,2 @@
+﻿mode,threads,trial,attempt,valid,frames,fps,processing_mean_ms,callback_ui_p50_ms,callback_ui_p95_ms,rtt_p50_ms,rtt_p95_ms,full_pipeline_ratio,quality_issues
+dual,4,1,1,False,0,0.0,,,,,,0.0,fewer_than_20_frames|wrong_or_mixed_mode|wrong_or_mixed_thread_count|ui_process_changed|model_process_changed|full_pipeline_ratio_below_80_percent|ipc_log_coverage_below_95_percent

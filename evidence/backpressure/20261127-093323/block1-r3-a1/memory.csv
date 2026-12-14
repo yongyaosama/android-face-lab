@@ -1,0 +1,5 @@
+﻿stage,process,pid,pss_kib
+before,com.example.myapplication,10394,191580
+before,com.example.myapplication:ai,10498,50401
+after,com.example.myapplication,10394,276345
+after,com.example.myapplication:ai,10498,56613

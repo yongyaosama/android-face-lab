@@ -1,0 +1,85 @@
+{
+  "sample_count": 0,
+  "duration_seconds": 30,
+  "effective_ui_updates_fps": 0.0,
+  "observed_modes": [],
+  "observed_threads": [],
+  "full_pipeline_ratio": 0.0,
+  "ipc_log_coverage": 0.0,
+  "callback_to_ui_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "processing_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "ui_wait_apply_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "detection_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "pad_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "recognition_feature_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "request_rtt_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "service_queue_ms": {
+    "n": 0,
+    "mean": null,
+    "p50": null,
+    "p95": null,
+    "min": null,
+    "max": null
+  },
+  "quality_issues": [
+    "fewer_than_20_frames",
+    "wrong_or_mixed_mode",
+    "wrong_or_mixed_thread_count",
+    "ui_process_changed",
+    "model_process_changed",
+    "full_pipeline_ratio_below_80_percent",
+    "ipc_log_coverage_below_95_percent"
+  ],
+  "valid_for_controlled_comparison": false,
+  "purpose": "user_controlled_trial",
+  "limits": "Callback-to-UI is not sensor-to-display latency. UI assignment is not physical screen presentation. Recognition timing includes preprocessing. Skipped stages are excluded, never filled with zero."
+}

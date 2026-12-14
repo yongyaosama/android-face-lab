@@ -1,0 +1,7 @@
+{
+  "failure": "No fresh completed frame within 12 seconds",
+  "restored_system_rotation_settings": {
+    "accelerometer_rotation": "1",
+    "user_rotation": "0"
+  }
+}

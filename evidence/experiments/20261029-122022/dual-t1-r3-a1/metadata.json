@@ -1,0 +1,61 @@
+{
+  "started_local": "2026-10-29T12:28:08.976874+08:00",
+  "serial": "10AEBT3Z3E00297",
+  "expected_mode": "dual",
+  "expected_threads": 1,
+  "seconds": 30,
+  "scene": "single_registered_live_user_instructed_not_independently_verified",
+  "app_log_settings": {
+    "log.tag.FaceLabFrame": {
+      "before": "I",
+      "requested": "I"
+    },
+    "log.tag.FaceLabIPC": {
+      "before": "I",
+      "requested": "I"
+    },
+    "log.tag.FaceLabPAD": {
+      "before": "I",
+      "requested": "I"
+    },
+    "log.tag.FaceLabDetection": {
+      "before": "I",
+      "requested": "I"
+    }
+  },
+  "model": "V2408A",
+  "android": "16",
+  "build_fingerprint": "vivo/PD2408/PD2408:16/BP2A.250605.031.A3_V0101L50/compiler260710223223:user/release-keys",
+  "battery_before": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +9s565ms\n  Max charging voltage: 0\n  Charge counter: 1850000\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3000\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 72\n  scale: 100\n  voltage: 4070\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +3d9h55m48s800ms\n The last voltage value sent via the battery changed broadcast: 4070\n  temperature: 384\n  technology: Li-ion\n  Charging state: 0\n  Charging policy: 0\n  Capacity level: -1\n",
+  "memory_before": [
+    {
+      "process": "com.example.myapplication",
+      "pid": 28712,
+      "pss_kib": 183074
+    },
+    {
+      "process": "com.example.myapplication:ai",
+      "pid": 28765,
+      "pss_kib": 54340
+    }
+  ],
+  "foreground_before": [
+    "topResumedActivity=ActivityRecord{109116993 u0 com.example.myapplication/.MainActivity t1289 d0}"
+  ],
+  "battery_after": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +9s565ms\n  Max charging voltage: 0\n  Charge counter: 1848000\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3000\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 72\n  scale: 100\n  voltage: 4067\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +3d9h56m19s165ms\n The last voltage value sent via the battery changed broadcast: 4067\n  temperature: 385\n  technology: Li-ion\n  Charging state: 0\n  Charging policy: 0\n  Capacity level: -1\n",
+  "memory_after": [
+    {
+      "process": "com.example.myapplication",
+      "pid": 28712,
+      "pss_kib": 253008
+    },
+    {
+      "process": "com.example.myapplication:ai",
+      "pid": 28765,
+      "pss_kib": 58330
+    }
+  ],
+  "memory_note": "Before/after snapshots outside timed capture; not peak or continuous memory measurement.",
+  "device_window_start_ns": 294954480000000,
+  "device_window_end_ns": 294984480000000
+}

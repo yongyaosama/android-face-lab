@@ -1,0 +1,25 @@
+{
+  "frame_log": {
+    "exit": 0,
+    "lines": 643,
+    "last": [
+      "11-27 10:12:51.687 23687 23687 I FaceLabFrame: frame=484 request=484 mode=dual threads=2 begin_ns=544820239348987 ready_ns=544820327669039 detection_ms=25.7575 pad_ms=5.259219 recognition_ms=31.498281 live=0.9999805 allowed=true faces=1 client_pid=23687 ai_pid=23778 policy=latest epoch=1 sensor_ns=544820115010279 sensor_realtime=true sensor_age_ms=124.338708 captures=1134 callbacks=484 input_width=450 input_height=640 ui_ns=544820329190393",
+      "11-27 10:12:51.782 23687 23687 I FaceLabFrame: frame=485 request=485 mode=dual threads=2 begin_ns=544820328632581 ready_ns=544820422815758 detection_ms=24.319896 pad_ms=4.726875 recognition_ms=32.869375 live=0.99997234 allowed=true faces=1 client_pid=23687 ai_pid=23778 policy=latest epoch=1 sensor_ns=544820214932102 sensor_realtime=true sensor_age_ms=113.700479 captures=1137 callbacks=485 input_width=450 input_height=640 ui_ns=544820424318154"
+    ]
+  },
+  "pid": {
+    "exit": 0,
+    "lines": 1,
+    "last": [
+      "24639"
+    ]
+  },
+  "camera_log": {
+    "exit": 0,
+    "lines": 1414,
+    "last": [
+      "11-27 10:12:51.775 23687 23880 I FaceLabCamera: epoch=1 capture=1137 sensor_frame=1136 sensor_ns=544820314853924 callback_ns=544820417073831",
+      "11-27 10:12:51.822 23687 23871 I FaceLabCamera: epoch=1 capture=1138 sensor_frame=1137 sensor_ns=544820348161164 callback_ns=544820463962112"
+    ]
+  }
+}

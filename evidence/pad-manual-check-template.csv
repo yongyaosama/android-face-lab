@@ -1,0 +1,5 @@
+trial_id,scenario,ground_truth,live_score_min,live_score_max,observed_result,identity_allowed,lighting,distance_cm,notes
+1,real_person,live,,,,,,,
+2,printed_photo,attack,,,,,,,
+3,screen_photo,attack,,,,,,,
+4,screen_video,attack,,,,,,,

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.myapplication.PadMathTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-27T02:17:42.838Z" hostname="BMH" time="0.01">
+  <properties/>
+  <testcase name="movementAndCameraGapResetEvidence" classname="com.example.myapplication.PadMathTest" time="0.007"/>
+  <testcase name="rapidFramesCannotBypassObservationWindow" classname="com.example.myapplication.PadMathTest" time="0.0"/>
+  <testcase name="passageRequiresFiveSeparatedSamplesAndAttackRevokesImmediately" classname="com.example.myapplication.PadMathTest" time="0.0"/>
+  <testcase name="edgeCropShiftsInsteadOfDiscardingContext" classname="com.example.myapplication.PadMathTest" time="0.001"/>
+  <testcase name="invalidScoresAreRejected" classname="com.example.myapplication.PadMathTest" time="0.001"/>
+  <testcase name="stableSoftmaxPreservesLiveIndex" classname="com.example.myapplication.PadMathTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

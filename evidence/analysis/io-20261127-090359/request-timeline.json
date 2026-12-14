@@ -1,0 +1,124 @@
+{
+  "source": "E:\\androidproject\\project\\evidence\\traces\\20261127-090359",
+  "source_raw_sha256": "3f7fe8a48b706b5f989546dc44d367173542bf8341f0978322826ed3bb827cdf",
+  "selection": "middle callback-to-UI duration among complete, correctly ordered requests; illustrative case, not an independent replicate",
+  "eligible_requests": 116,
+  "client_pid": 23791,
+  "ai_pid": 23846,
+  "ai_tid": 24372,
+  "request": 812,
+  "mode": "dual",
+  "threads": 2,
+  "policy": "latest",
+  "events": [
+    {
+      "event": "传感器时间戳",
+      "ns": 540693118442414,
+      "relative_ms": 0.0
+    },
+    {
+      "event": "分析回调进入",
+      "ns": 540693227594103,
+      "relative_ms": 109.151689
+    },
+    {
+      "event": "客户端发送检测",
+      "ns": 540693235537697,
+      "relative_ms": 117.095283
+    },
+    {
+      "event": "服务接收",
+      "ns": 540693236087020,
+      "relative_ms": 117.644606
+    },
+    {
+      "event": "服务推理任务开始",
+      "ns": 540693236265978,
+      "relative_ms": 117.823564
+    },
+    {
+      "event": "服务任务结束",
+      "ns": 540693266863270,
+      "relative_ms": 148.420856
+    },
+    {
+      "event": "客户端拿到回复",
+      "ns": 540693267997541,
+      "relative_ms": 149.555127
+    },
+    {
+      "event": "三模型帧处理结束",
+      "ns": 540693301740145,
+      "relative_ms": 183.297731
+    },
+    {
+      "event": "UI赋值结束",
+      "ns": 540693302964103,
+      "relative_ms": 184.521689
+    }
+  ],
+  "phases": [
+    {
+      "label": "传感器时间戳 → 分析回调进入",
+      "begin_ms": 0.0,
+      "duration_ms": 109.151689
+    },
+    {
+      "label": "分析回调进入 → 客户端发送检测",
+      "begin_ms": 109.151689,
+      "duration_ms": 7.943594
+    },
+    {
+      "label": "客户端发送检测 → 服务接收",
+      "begin_ms": 117.095283,
+      "duration_ms": 0.549323
+    },
+    {
+      "label": "服务接收 → 服务推理任务开始",
+      "begin_ms": 117.644606,
+      "duration_ms": 0.178958
+    },
+    {
+      "label": "服务推理任务开始 → 服务任务结束",
+      "begin_ms": 117.823564,
+      "duration_ms": 30.597292
+    },
+    {
+      "label": "服务任务结束 → 客户端拿到回复",
+      "begin_ms": 148.420856,
+      "duration_ms": 1.134271
+    },
+    {
+      "label": "客户端拿到回复 → 三模型帧处理结束",
+      "begin_ms": 149.555127,
+      "duration_ms": 33.742604
+    },
+    {
+      "label": "三模型帧处理结束 → UI赋值结束",
+      "begin_ms": 183.297731,
+      "duration_ms": 1.223958
+    }
+  ],
+  "sensor_to_ui_ms": 184.521689,
+  "callback_to_ui_ms": 75.37,
+  "matching_capture_callback": {
+    "epoch": "3",
+    "capture": "1283",
+    "sensor_frame": "122",
+    "sensor_ns": "540693118442414",
+    "callback_ns": "540693219875197"
+  },
+  "limits": [
+    "sensor timestamp to UI assignment, not physical display latency",
+    "sensor age includes HAL/framework buffering; not pure application queue waiting",
+    "capture-completion callback is an independent event, not assumed to precede analysis callback",
+    "service work includes preprocessing/postprocessing and sampled PSS; not SCRFD inference alone"
+  ],
+  "trace_data_loss_stats": [
+    {
+      "name": "traced_chunks_discarded",
+      "value": "2",
+      "severity": "info"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "mandatory_only_excluding_section_II_III_optional",
+  "all_requirements_complete": false,
+  "fresh_jvm_tests": [
+    {
+      "name": "com.example.myapplication.ExampleUnitTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.example.myapplication.FaceMathTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.example.myapplication.FrameClockTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.example.myapplication.PadMathTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "python_recorder_tests_passed": 7,
+  "initial_device_tests": {
+    "passed": 5,
+    "failed": 1
+  },
+  "additional_timeout_assertions": "passed",
+  "lifecycle_automation": "not_verified_interrupted",
+  "app_business_source_changed": false,
+  "report": "docs/非拓展要求验收检查-20261127.md"
+}

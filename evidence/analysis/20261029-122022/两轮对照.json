@@ -1,0 +1,96 @@
+{
+  "first_session": "E:\\androidproject\\project\\evidence\\experiments\\20261028-215438",
+  "reverse_session": "E:\\androidproject\\project\\evidence\\experiments\\20261029-122022",
+  "total_trials": 24,
+  "total_frames": 10061,
+  "workspace_apk_sha256_equal": true,
+  "workspace_apk_sha256": "8c37a7a276d19a855c186a429bb43bdd3925eeb7fef7e4eb1c08222219b55a05",
+  "source_audit_mismatches": [],
+  "comparison": [
+    {
+      "configuration": "单进程2线程",
+      "first_fps": 18.022222222222222,
+      "reverse_fps": 17.055555555555557,
+      "first_mean_ui_ms": 54.88508299075216,
+      "reverse_mean_ui_ms": 60.248135358957654,
+      "first_p95_ui_ms": 71.0907011,
+      "reverse_p95_ui_ms": 75.51972869999999,
+      "first_detection_ms": 17.43113122811344,
+      "reverse_detection_ms": 16.29459774136808,
+      "first_recognition_ms": 18.17230295849546,
+      "reverse_recognition_ms": 21.147714820846904,
+      "first_battery_c": [
+        31.5,
+        35.5
+      ],
+      "reverse_battery_c": [
+        35.6,
+        38.2
+      ]
+    },
+    {
+      "configuration": "双进程2线程",
+      "first_fps": 17.3,
+      "reverse_fps": 11.9,
+      "first_mean_ui_ms": 59.159393097623635,
+      "reverse_mean_ui_ms": 86.0713285060691,
+      "first_p95_ui_ms": 75.67730159999999,
+      "reverse_p95_ui_ms": 105.8304685,
+      "first_detection_ms": 15.863283991008348,
+      "reverse_detection_ms": 25.378367127917834,
+      "first_recognition_ms": 18.252217725112395,
+      "reverse_recognition_ms": 25.65788943977591,
+      "first_battery_c": [
+        36.5,
+        38.1
+      ],
+      "reverse_battery_c": [
+        38.7,
+        39.2
+      ]
+    },
+    {
+      "configuration": "双进程1线程",
+      "first_fps": 9.922222222222222,
+      "reverse_fps": 12.333333333333334,
+      "first_mean_ui_ms": 101.852608612542,
+      "reverse_mean_ui_ms": 82.24225272972973,
+      "first_p95_ui_ms": 115.75627039999999,
+      "reverse_p95_ui_ms": 97.67025774999999,
+      "first_detection_ms": 33.72138146360582,
+      "reverse_detection_ms": 32.52829361801802,
+      "first_recognition_ms": 33.56953625195968,
+      "reverse_recognition_ms": 19.592430702089008,
+      "first_battery_c": [
+        38.1,
+        38.8
+      ],
+      "reverse_battery_c": [
+        37.4,
+        38.5
+      ]
+    },
+    {
+      "configuration": "双进程4线程",
+      "first_fps": 11.177777777777777,
+      "reverse_fps": 14.077777777777778,
+      "first_mean_ui_ms": 90.39356502683896,
+      "reverse_mean_ui_ms": 73.19946695737964,
+      "first_p95_ui_ms": 104.5094535,
+      "reverse_p95_ui_ms": 88.3572966,
+      "first_detection_ms": 19.4264916222664,
+      "reverse_detection_ms": 20.40537477190213,
+      "first_recognition_ms": 35.118243507952286,
+      "reverse_recognition_ms": 19.759334751381218,
+      "first_battery_c": [
+        38.7,
+        39.3
+      ],
+      "reverse_battery_c": [
+        36.9,
+        38.3
+      ]
+    }
+  ],
+  "conclusion": "Dual-process thread-count ranking is not stable across the two sessions. Do not claim a universally optimal thread count or attribute all changes to thread count or temperature."
+}
