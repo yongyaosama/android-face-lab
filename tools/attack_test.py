@@ -40,7 +40,7 @@ def record(device, seconds):
 
 
 def stats_of(frames):
-    lives = [f['live'] for f in frames if isinstance(f.get('live'), float)]
+    lives = [f['live'] for f in frames if isinstance(f.get('live'), float) and f['live'] >= 0]
     allowed = [f for f in frames if f.get('allowed') == 'true']
     issues = []
     if not frames:
@@ -52,6 +52,7 @@ def stats_of(frames):
         issues.append('出现多脸，场景不可比')
     return {
         'frames': len(frames),
+        'pad_scored_frames': len(lives),
         'allowed_frames': len(allowed),
         'allowed_ratio': round(len(allowed) / len(frames), 4) if frames else None,
         'live_min': round(min(lives), 4) if lives else None,
@@ -62,11 +63,27 @@ def stats_of(frames):
     }
 
 
+def ask(prompt, fallback=''):
+    """非交互运行/无输入时返回回退值，避免采集中断。"""
+    try:
+        return input(prompt)
+    except EOFError:
+        print()
+        return fallback
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--seconds', type=int, default=10)
     parser.add_argument('--trials', type=int, default=3)
+    parser.add_argument('--scenarios', default='', help='逗号分隔的子集，例如 屏幕照片')
+    parser.add_argument('--delay', type=int, default=4, help='每次开始前的准备倒计时秒数')
     args = parser.parse_args()
+    scenarios = ([s.strip() for s in args.scenarios.split(',') if s.strip()]
+                 or SCENARIOS)
+    unknown = [s for s in scenarios if s not in SCENARIOS]
+    if unknown:
+        raise SystemExit('未知场景：' + ','.join(unknown) + '；可选：' + ','.join(SCENARIOS))
 
     print('=' * 74)
     print('攻击场景采集。请准备：①本人（真人） ②本人打印照片 ③另一块屏幕显示本人照片')
@@ -80,7 +97,7 @@ def main():
     stamp = datetime.now().strftime('%Y%m%d-%H%M%S')
     root = ROOT / 'evidence/attack' / stamp
     root.mkdir(parents=True, exist_ok=False)
-    protocol = {'scenarios': SCENARIOS, 'seconds': args.seconds, 'trials': args.trials,
+    protocol = {'scenarios': scenarios, 'seconds': args.seconds, 'trials': args.trials,
                 'installed_apk_sha256': None, 'scene': 'operator_declared_not_independently_verified',
                 'app_policy': 'live>=0.8 连续5帧，任一低分立即收回', 'limits': LIMITS,
                 'started': datetime.now().astimezone().isoformat()}
@@ -92,10 +109,15 @@ def main():
     (root / 'protocol.json').write_text(json.dumps(protocol, ensure_ascii=False, indent=2), encoding='utf-8')
 
     rows = []
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         print(f'\n--- 场景：{scenario} ---')
         for trial in range(1, args.trials + 1):
-            answer = input(f'把「{scenario}」正对前摄，按回车开始第 {trial}/{args.trials} 次（输入 s 跳过）：')
+            answer = ask(f'把「{scenario}」正对前摄，按回车开始第 {trial}/{args.trials} 次（输入 s 跳过）：')
+            if args.delay:
+                for left in range(args.delay, 0, -1):
+                    print(f'\r    准备：{left} 秒后开始采集…  ', end='', flush=True)
+                    time.sleep(1)
+                print('\r    开始采集                    ')
             if answer.strip().lower() == 's':
                 rows.append({'scenario': scenario, 'trial': trial, 'skipped': True})
                 write_csv(root / 'attack-summary.csv', rows)
@@ -117,7 +139,7 @@ def main():
 
     valid = [r for r in rows if not r.get('skipped') and r.get('frames')]
     summary = {'records': len(valid), 'seconds': args.seconds, 'limits': LIMITS}
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         group = [r for r in valid if r['scenario'] == scenario]
         ratios = [r['allowed_ratio'] for r in group if r['allowed_ratio'] is not None]
         summary[scenario] = {'trials': len(group),
@@ -126,13 +148,13 @@ def main():
     (root / 'attack-summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
 
     print('\n汇总（放行比例越高越接近"被骗过"）：')
-    for scenario in SCENARIOS:
+    for scenario in scenarios:
         value = summary[scenario]['allowed_ratio_mean']
         print(f'  {scenario:<8} 试验 {summary[scenario]["trials"]} 次，'
               f'平均放行比例 {value if value is not None else "无数据"}')
     print('\n结果目录：' + str(root))
     print('提醒：' + LIMITS)
-    input('按回车关闭窗口。')
+    ask('按回车关闭窗口。')
 
 
 if __name__ == '__main__':
