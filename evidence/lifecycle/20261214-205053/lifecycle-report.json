@@ -1,0 +1,69 @@
+{
+  "started": "20261214-205053",
+  "model": "MAA-AN00",
+  "baseline_epoch": 1,
+  "steps": [
+    {
+      "step": "后台返回（HOME → 重新拉起）",
+      "result": "PASS",
+      "expected": {
+        "frames_resumed": true,
+        "crashed": false
+      },
+      "actual": {
+        "frames_resumed": true,
+        "crashed": false,
+        "epoch_increased": true
+      }
+    },
+    {
+      "step": "旋转到横屏（user_rotation=1）",
+      "result": "PASS",
+      "expected": {
+        "frames_resumed": true,
+        "crashed": false
+      },
+      "actual": {
+        "frames_resumed": true,
+        "crashed": false,
+        "epoch_increased": false
+      }
+    },
+    {
+      "step": "旋转回竖屏（user_rotation=0）",
+      "result": "PASS",
+      "expected": {
+        "frames_resumed": true,
+        "crashed": false
+      },
+      "actual": {
+        "frames_resumed": true,
+        "crashed": false,
+        "epoch_increased": false
+      }
+    },
+    {
+      "step": "强制停止后重开（进程重建）",
+      "result": "PASS",
+      "expected": {
+        "frames_resumed": true,
+        "crashed": false
+      },
+      "actual": {
+        "frames_resumed": true,
+        "crashed": false,
+        "new_pid": 2037
+      }
+    },
+    {
+      "step": "权限拒绝后恢复",
+      "result": "SKIP"
+    },
+    {
+      "step": "模型加载失败注入",
+      "result": "MANUAL",
+      "detail": "未执行（需测试包注入，脚本不具备该能力）"
+    }
+  ],
+  "limits": "脚本只能断言\"日志中出现新帧、流重新绑定、无 FATAL EXCEPTION\"，不能代替人工确认坐标是否错位、界面文字是否正确；模板是否保留需肉眼核对。"
+}

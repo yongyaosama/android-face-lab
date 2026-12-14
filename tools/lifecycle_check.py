@@ -33,12 +33,23 @@ def crashed(device):
 
 
 def last_epoch(device):
+    # 流重新绑定日志会被逐帧日志挤出缓冲区，因此同时读 FaceLabFrame 里的 epoch 字段
     try:
-        text = device.run('shell', 'logcat', '-d', '-s', 'FaceLabCamera:I')
+        text = device.run('shell', 'logcat', '-d', '-s', 'FaceLabFrame:I', 'FaceLabCamera:I')
     except RuntimeError:
         return None
-    found = re.findall(r'stream_bound epoch=(\d+)', text)
+    found = re.findall(r'epoch=(\d+)', text)
     return int(found[-1]) if found else None
+
+
+def ask(prompt, fallback):
+    """非交互（stdin 为管道/已关闭）时返回回退值，而不是让整个脚本异常退出。"""
+    try:
+        return input(prompt)
+    except EOFError:
+        print()
+        print('（未检测到交互输入，自动回答：' + fallback + '）')
+        return fallback
 
 
 def pid(device):
@@ -58,7 +69,7 @@ def wait_frames(device, seconds):
     return False
 
 
-def step(records, name, expected, runner):
+def step(device, records, name, expected, runner):
     print(f'  → {name} ...', end=' ', flush=True)
     clear_logs(device)
     time.sleep(1)
@@ -113,14 +124,14 @@ def main():
         resumed = wait_frames(device, 25)
         return {'frames_resumed': resumed, 'crashed': crashed(device), 'new_pid': pid(device)}
 
-    step(records, '后台返回（HOME → 重新拉起）', {'frames_resumed': True, 'crashed': False}, home_and_back)
-    step(records, '旋转到横屏（user_rotation=1）', {'frames_resumed': True, 'crashed': False}, rotate(1))
-    step(records, '旋转回竖屏（user_rotation=0）', {'frames_resumed': True, 'crashed': False}, rotate(0))
+    step(device, records, '后台返回（HOME → 重新拉起）', {'frames_resumed': True, 'crashed': False}, home_and_back)
+    step(device, records, '旋转到横屏（user_rotation=1）', {'frames_resumed': True, 'crashed': False}, rotate(1))
+    step(device, records, '旋转回竖屏（user_rotation=0）', {'frames_resumed': True, 'crashed': False}, rotate(0))
     device.run('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '1')
-    step(records, '强制停止后重开（进程重建）', {'frames_resumed': True, 'crashed': False}, restart_app)
+    step(device, records, '强制停止后重开（进程重建）', {'frames_resumed': True, 'crashed': False}, restart_app)
 
     print('\n需要人工配合的两项：')
-    answer = input('  ① 现在把相机权限改为"拒绝"，再点应用内的"设置/重试"。完成并恢复授权后按回车（输入 s 跳过）：')
+    answer = ask('  ① 现在把相机权限改为"拒绝"，再点应用内的"设置/重试"。完成并恢复授权后按回车（输入 s 跳过）：', 's')
     if answer.strip().lower() != 's':
         clear_logs(device)
         ok = wait_frames(device, 30)
@@ -132,8 +143,8 @@ def main():
     else:
         records.append({'step': '权限拒绝后恢复', 'result': 'SKIP'})
 
-    answer = input('  ② 模型加载失败注入需要测试包（手工破坏 assets 或注入异常），本脚本无法注入。'
-                   '若已完成请描述结果，直接回车记为未做：')
+    answer = ask('  ② 模型加载失败注入需要测试包（手工破坏 assets 或注入异常），本脚本无法注入。'
+                   '若已完成请描述结果，直接回车记为未做：', '')
     records.append({'step': '模型加载失败注入', 'result': 'MANUAL',
                     'detail': answer.strip() or '未执行（需测试包注入，脚本不具备该能力）'})
 
@@ -150,7 +161,7 @@ def main():
     passed = sum(1 for item in records if item['result'] == 'PASS')
     print(f'\n通过 {passed}/{len(records)} 项；结果目录：{root}')
     print('提醒：' + LIMITS)
-    input('按回车关闭窗口。')
+    ask('按回车关闭窗口。', '')
 
 
 if __name__ == '__main__':
