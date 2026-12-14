@@ -1,0 +1,4 @@
+﻿"config","mode","threads","trial","seconds","ui_pid","ai_pid","ui_proc_cpu_pct","ai_proc_cpu_pct","main_thread_cpu_pct","camera_thread_cpu_pct","ai_inference_thread_cpu_pct","frames","janky","janky_pct","frame_p50_ms","frame_p90_ms","frame_p95_ms","frame_p99_ms","missed_vsync","slow_ui_thread"
+"dual4","dual","4","1","30","2037","2160","113.89","134.26","6.85","82.12","117.16","1160","0","0.0","5","5","5","7","0","0"
+"dual4","dual","4","2","30","2037","2160","127.31","121.66","6.54","95.42","105.76","1156","0","0.0","5","5","5","6","0","0"
+"dual4","dual","4","3","30","2037","2160","129.65","122.51","6.66","99.03","106.37","1194","0","0.0","5","5","5","6","0","0"

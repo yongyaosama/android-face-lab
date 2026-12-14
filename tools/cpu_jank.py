@@ -17,6 +17,16 @@ LIMITS = ('CPU 百分比按 USER_HZ=100 与设备 uptime 估算，多核可超�
           'Janky 与分位数来自系统 gfxinfo，只覆盖该包的主线程渲染；不含 SurfaceFlinger 合成与屏幕呈现。')
 
 
+def ask(prompt):
+    """非交互运行时自动继续（读取不到 stdin 时不中断采集）。"""
+    try:
+        return input(prompt)
+    except EOFError:
+        print()
+        print('（未检测到交互输入，自动继续）')
+        return ''
+
+
 def uptime(device):
     return float(device.run('shell', 'cat', '/proc/uptime').split()[0])
 
@@ -33,6 +43,7 @@ def ticks(device, pid):
     """返回 (uptime, 该进程 utime+stime, {线程名: ticks})。"""
     up = uptime(device)
     stat = device.run('shell', 'cat', f'/proc/{pid}/stat').strip()
+    comm = stat[stat.index('(') + 1:stat.rindex(')')]
     body = stat[stat.rindex(')') + 2:].split()
     total = int(body[11]) + int(body[12])
     threads = {}
@@ -48,6 +59,8 @@ def ticks(device, pid):
             threads[name] = threads.get(name, 0) + int(fields[11]) + int(fields[12])
         except (ValueError, IndexError):
             continue
+    if comm in threads:
+        threads['main'] = threads[comm]  # 主线程 comm 是进程名（截断 15 字符），补 main 别名
     return up, total, threads
 
 
@@ -117,7 +130,7 @@ def main():
         label = f'{mode}{threads}'
         print(f'\n--- 配置 {label}：请在手机上设为'
               f'{"双进程" if mode == "dual" else "单进程"}、检测 {threads} 线程 ---')
-        input('设好后返回预览、等活体和身份稳定，按回车预热 15 秒：')
+        ask('设好后返回预览、等活体和身份稳定，按回车预热 15 秒：')
         time.sleep(15)
         for trial in range(1, args.trials + 1):
             ui_pid = pid_of(device, PACKAGE)
@@ -166,7 +179,7 @@ def main():
 
     print('\n结果目录：' + str(root))
     print('提醒：' + LIMITS)
-    input('按回车关闭窗口。')
+    ask('按回车关闭窗口。')
 
 
 if __name__ == '__main__':

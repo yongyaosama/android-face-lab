@@ -1,0 +1,13 @@
+{
+  "configs": [
+    "dual2"
+  ],
+  "trials": 3,
+  "seconds": 30,
+  "model": "MAA-AN00",
+  "android": "17",
+  "cpu_clock_source": "/proc/<pid>/stat utime+stime with /proc/uptime, USER_HZ assumed 100",
+  "ui_source": "dumpsys gfxinfo <pkg> after reset; main-thread rendering only",
+  "limits": "CPU 百分比按 USER_HZ=100 与设备 uptime 估算，多核可超过 100%；不是 CPU 频率证明，也不能直接归因热降频。Janky 与分位数来自系统 gfxinfo，只覆盖该包的主线程渲染；不含 SurfaceFlinger 合成与屏幕呈现。",
+  "started": "2026-12-14T20:57:27.871787+08:00"
+}
