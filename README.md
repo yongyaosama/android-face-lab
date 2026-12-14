@@ -144,8 +144,8 @@ Perfetto官方分析程序放在tools/perfetto/；工具二进制较大未随源
 | 空白记录表 | `evidence/attack-test-template.csv` | 纸质/Excel 记录用 |
 
 ## 已知限制（交付时如实说明）
-1. 本工程的 APK 需在本机构建：随包不提供 `app-debug.apk`（打包时的构建产物未纳入版本管理）。构建后请复核 `gradlew.bat lintDebug` 与 `gradlew.bat testDebugUnitTest`。
-2. 打印照片、屏幕照片/视频、生命周期回归、线程 CPU 与卡顿四项**尚无实测数据**，工具与流程已就绪，数据必须由本人在真机上采集；报告中对应章节标注"待真机"。
+1. APK 已构建并放入 `deliverables/app-debug.apk`（94.86 MB，已在 HONOR 100 上安装运行）；本机复核结果：`lintDebug` 0 error / 27 warning，`testDebugUnitTest` 17 项通过。
+2. 2026-12-14 已在 HONOR 100（Android 17）真机补做：生命周期回归 4 项自动通过、1/2/4 线程 CPU 与 UI 卡顿各 3 次 × 30 秒、屏幕照片 3 次 × 10 秒 0 帧放行（500 帧全部评分）。仍未做：打印照片、屏幕视频、权限拒绝恢复、模型加载失败注入、FIFO16 排队对照。
 3. 工程保留了 Android Studio 模板残留资源（`activity_main`、`content_main`、`nav_graph`、`menu_main`、`fragment_first/second` 等）。它们不参与运行路径，删除需重新构建验证，故本轮未删。
 4. 原始 Perfetto Trace（数百 MB）与 `models/buffalo_sc.zip` 未随工程打包，只保留派生结果与转换脚本；大型二进制请从官方来源重新下载。
 5. 本地 Git 历史自本次交付开始；压缩包之前的过程无法追溯，首次提交为当前工程快照。
