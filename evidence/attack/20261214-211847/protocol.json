@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    "屏幕照片"
+  ],
+  "seconds": 10,
+  "trials": 3,
+  "installed_apk_sha256": "c143ce3a8f6d40f7c80c4e1b41a48577ce739af792a0cd9571ae212cef3a10a5",
+  "scene": "operator_declared_not_independently_verified",
+  "app_policy": "live>=0.8 连续5帧，任一低分立即收回",
+  "limits": "本工具只统计应用日志中的 allowed 标志（0.8 阈值 + 连续 5 帧门控），不等于攻击分类准确率；样本量小、场景由操作者自述，只作教学观察，不能当作安全指标。",
+  "started": "2026-12-14T21:18:47.337940+08:00"
+}
